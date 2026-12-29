@@ -80,7 +80,7 @@ export class InspectorPanel {
       this.gestureMetricEl.style.color = '#6B7280';
     } else {
       this.gestureMetricEl.textContent = `${gesture.type} (${Math.round(gesture.confidence * 100)}%)`;
-      this.gestureMetricEl.style.color = '#C084FC';
+      this.gestureMetricEl.style.color = '#B56F50';
     }
 
     if (context.type === 'empty') {
@@ -88,7 +88,7 @@ export class InspectorPanel {
       this.contextMetricEl.style.color = '#9CA3AF';
     } else {
       this.contextMetricEl.textContent = `${context.type.toUpperCase()}`;
-      this.contextMetricEl.style.color = '#60A5FA';
+      this.contextMetricEl.style.color = '#252722';
     }
 
     this.speedMetricEl.textContent = `${executionMs.toFixed(1)}ms`;

@@ -217,7 +217,7 @@ export class ActionMenu {
         const text = ocrCopyBtn.previousElementSibling?.textContent || '';
         navigator.clipboard.writeText(text.replace(/"/g, ''));
         ocrCopyBtn.textContent = 'Copied to Clipboard! ✓';
-        ocrCopyBtn.style.background = '#30D158';
+        ocrCopyBtn.style.background = '#4F6F52';
       });
     }
 
@@ -228,7 +228,7 @@ export class ActionMenu {
         const text = result.querySelector('.te-csv')?.textContent || '';
         navigator.clipboard.writeText(text);
         csvCopyBtn.textContent = 'CSV Copied! ✓';
-        csvCopyBtn.style.background = '#30D158';
+        csvCopyBtn.style.background = '#4F6F52';
       });
     }
   }

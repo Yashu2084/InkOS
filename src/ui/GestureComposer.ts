@@ -36,7 +36,7 @@ export class GestureComposer {
     this.ctx.lineCap = 'round';
     this.ctx.lineJoin = 'round';
     this.ctx.lineWidth = 4;
-    this.ctx.strokeStyle = '#007AFF'; // iOS blue
+    this.ctx.strokeStyle = '#B56F50'; // Muted terracotta
   }
 
   private initEvents(

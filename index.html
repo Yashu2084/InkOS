@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
-    <!-- Custom glowing ink cursor pointer -->
+    <!-- Custom ink cursor pointer -->
     <div id="ink-pointer"></div>
 
     <!-- Viewport-wide Drawing Canvas Layer -->
@@ -17,417 +17,559 @@
       <canvas class="tablet-canvas" id="ink-canvas"></canvas>
     </div>
 
-
     <!-- Master Header Navigation -->
     <header class="master-header">
-      <div class="brand" style="display: flex; align-items: center; gap: 8px;">
+      <div class="brand">
         <inkos-logo size="28px"></inkos-logo>
         <span>InkOS</span>
       </div>
-      
-      <nav class="nav-links">
-        <button class="nav-tab-btn active" data-tab-id="tab-home">Home</button>
-        <button class="nav-tab-btn" data-tab-id="tab-dashboard">Dashboard</button>
-        <button class="nav-tab-btn" data-tab-id="tab-about">About</button>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <button class="nav-tab-btn active" data-tab-id="tab-home">Overview</button>
+        <button class="nav-tab-btn" data-tab-id="tab-dashboard">Settings</button>
+        <button class="nav-tab-btn" data-tab-id="tab-about">Manifesto</button>
         <button class="nav-tab-btn" data-tab-id="tab-downloads">Downloads</button>
       </nav>
 
-      <div class="header-status">
-        <div class="status-dot"></div>
-        <span>Overlay Active (Ctrl+Space)</span>
+      <div class="header-actions">
+        <div class="header-status" aria-label="Overlay shortcut status">
+          <span class="status-dot"></span>
+          <span>Ctrl + Space</span>
+        </div>
       </div>
     </header>
 
-    <!-- TAB 1: HOME & HERO LANDING -->
+    <!-- ===================================================================
+         TAB 1: OVERVIEW / HOME
+         =================================================================== -->
+    <main id="tab-home" class="tab-content active">
+      <!-- HERO SECTION -->
+      <section class="landing-hero" aria-labelledby="hero-headline">
+        <div class="hero-copy-col">
+          <div class="hero-kicker">
+            <span class="hero-kicker-rule"></span>
+            <span>DRAW. THINK. DONE.</span>
+          </div>
 
-    <div id="tab-home" class="tab-content active">
-      <!-- Hero Header -->
-      <section class="landing-hero" style="padding-bottom: 24px; position: relative;">
-        <!-- Environmental soft watermark branding background element -->
-        <inkos-logo size="320px" style="position: absolute; top: -80px; left: 50%; transform: translateX(-50%); opacity: 0.035; pointer-events: none; z-index: 0;"></inkos-logo>
-        
-        <div style="display: flex; justify-content: center; margin-bottom: 16px; z-index: 1; position: relative;">
-          <inkos-logo size="72px"></inkos-logo>
+          <h1 id="hero-headline" class="hero-title">
+            EVERY SCREEN.<br />
+            <span class="hero-title-accent">ONE LANGUAGE.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Your screen is already full of information. InkOS gives you a natural way to understand, connect and act on it.
+          </p>
+
+          <div class="hero-buttons">
+            <button class="btn-primary" id="hero-try-inkos-live">
+              <span>TRY INKOS</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button class="btn-secondary" id="hero-watch-demo">
+              <span>SEE HOW IT WORKS</span>
+            </button>
+          </div>
+
+          <div class="hero-meta-strip">
+            <div class="hero-meta-item">
+              <span class="kbd-chip">Ctrl + Space</span>
+              <span>Activate transparent ink layer</span>
+            </div>
+            <div class="hero-meta-item">
+              <span>&lt;10ms local stroke recognition</span>
+            </div>
+          </div>
         </div>
-        <div class="hero-badge" style="z-index: 1; position: relative;">Intent Through Ink</div>
-        <h1 style="font-size: 3.6rem; font-weight: 800; line-height: 1.1; margin-top: 10px; margin-bottom: 16px; letter-spacing: -2px;">Every Screen.<br>One Language.</h1>
-        <p style="max-width: 720px; font-size: 1.1rem; line-height: 1.6; color: var(--text-secondary); margin-bottom: 32px;">
-          InkOS is a premium digital overlay sitting above all applications. Simply press <strong>Ctrl + Space</strong> to activate a transparent sheet of interactive glass, draw naturally over any text, image, formula, or product, and watch your screen respond instantly.
-        </p>
-        
-        <div class="hero-buttons" style="display: flex; gap: 16px; margin-bottom: 20px;">
-          <button class="btn-primary" id="hero-try-inkos-live" style="background: var(--color-cyan); padding: 14px 28px; font-size: 1rem; border-radius: 30px; font-weight: 600; cursor: pointer; box-shadow: 0 10px 20px var(--color-cyan-glow);">Try InkOS Live 🖎</button>
-          <button class="btn-secondary" id="hero-watch-demo" style="padding: 14px 28px; font-size: 1rem; border-radius: 30px; font-weight: 600; cursor: pointer; border: 1px solid var(--glass-border); background: var(--bg-graphite);">Watch It Work 🎥</button>
+
+        <!-- Realistic InkOS Product Demonstration Stage -->
+        <div class="hero-stage" aria-label="InkOS live product demonstration">
+          <div class="hero-stage-topbar">
+            <div class="hero-stage-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="hero-stage-label">Workspace — Mail &amp; Schedule</span>
+            <span class="hero-stage-layer-pill">InkOS Layer Active</span>
+          </div>
+
+          <div class="hero-stage-canvas">
+            <!-- Screen content with hand-drawn ink gesture -->
+            <div class="hero-mock-note">
+              <div class="hero-mock-note-meta">Incoming Thread · Product Architecture</div>
+              <div class="hero-mock-note-text">
+                Let's lock the final design review for
+                <span class="hero-ink-target">
+                  Friday at 3:00 PM
+                  <svg class="hero-ink-svg" viewBox="0 0 210 56" preserveAspectRatio="none" aria-hidden="true">
+                    <path
+                      class="hero-ink-stroke"
+                      d="M 16 28 C 14 10, 65 4, 108 5 C 158 6, 198 14, 196 30 C 194 46, 146 51, 98 50 C 48 49, 12 42, 16 24"
+                    />
+                  </svg>
+                </span>
+                with the core systems team before shipping.
+              </div>
+            </div>
+
+            <!-- Contextual Pill + Result -->
+            <div class="hero-stage-split">
+              <div class="hero-contextual-pill">
+                <div class="hero-pill-header">
+                  <span>Matched: Circle</span>
+                  <span class="hero-pill-badge">Event Context</span>
+                </div>
+                <div class="hero-pill-actions">
+                  <div class="hero-pill-row is-primary">
+                    <span>Add to Calendar</span>
+                    <span>Enter</span>
+                  </div>
+                  <div class="hero-pill-row">
+                    <span>Set Reminder</span>
+                  </div>
+                  <div class="hero-pill-row">
+                    <span>Share Time Slot</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hero-result-card">
+                <div class="hero-result-status">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span>Resolved in-place</span>
+                </div>
+                <div>
+                  <div class="hero-result-title">Product Architecture Review</div>
+                  <div class="hero-result-meta">Friday · 3:00 PM – 3:45 PM · Calendar</div>
+                </div>
+                <div class="hero-result-meta" style="font-family: var(--font-mono); font-size: 0.7rem;">
+                  0 tab switches · 1.8s total
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <!-- Gesture Playground Section -->
-      <section class="gesture-playground-section" style="max-width: 1000px; margin: 40px auto 80px; padding: 0 40px;">
-        <div style="text-align: center; margin-bottom: 32px;">
-          <h2 style="font-size: 2.2rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 12px;">DON'T JUST WATCH IT. DRAW SOMETHING.</h2>
-          <p style="color: var(--text-secondary); font-size: 0.95rem;">Select a gesture card below to watch its drawing path, then draw it yourself inside the simulation canvas.</p>
+      <!-- 01 — SEE IT (OLD WAY VS INKOS WAY) -->
+      <section class="section-band-offwhite" id="section-see-it">
+        <div class="section-shell">
+          <div class="story-split-grid">
+            <div>
+              <div class="section-eyebrow">
+                <span class="section-eyebrow-num">01</span>
+                <span>SEE IT</span>
+              </div>
+              <h2 class="editorial-h2" style="margin-bottom: 20px;">
+                Stop leaving your work to act on it.
+              </h2>
+              <p class="editorial-lead">
+                Every day you see dates, equations, foreign phrases, and products on your screen—and break focus across six steps just to use them. InkOS turns what is already visible into an active surface.
+              </p>
+            </div>
+
+            <div class="comparison-stack">
+              <div class="comparison-panel is-legacy">
+                <div>
+                  <div class="comparison-title">Conventional Workflow</div>
+                  <ul class="comparison-list">
+                    <li><span>01</span><span>Spot content on screen</span></li>
+                    <li><span>02</span><span>Select text or take screenshot</span></li>
+                    <li><span>03</span><span>Switch to browser or utility app</span></li>
+                    <li><span>04</span><span>Open prompt, calendar, or translator</span></li>
+                    <li><span>05</span><span>Paste content and submit</span></li>
+                    <li><span>06</span><span>Copy result back to original window</span></li>
+                  </ul>
+                </div>
+                <div class="comparison-metric">6 Steps · ~25s · Context Lost</div>
+              </div>
+
+              <div class="comparison-panel is-inkos">
+                <div>
+                  <div class="comparison-title">The InkOS Language</div>
+                  <ul class="comparison-list">
+                    <li><span>01</span><span>See information anywhere on screen</span></li>
+                    <li><span>02</span><span>Draw one natural gesture directly over it</span></li>
+                    <li><span>03</span><span>Context and intent resolve locally</span></li>
+                    <li><span>04</span><span>Action executes in-place without switching</span></li>
+                  </ul>
+                </div>
+                <div class="comparison-metric">2 Steps · ~2s · Zero Disruption</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 — DRAW IT (GESTURE STUDIO & PLAYGROUND) -->
+      <section class="section-shell" id="section-draw-it">
+        <div class="section-header-asymmetric">
+          <div>
+            <div class="section-eyebrow">
+              <span class="section-eyebrow-num">02</span>
+              <span>DRAW IT</span>
+            </div>
+            <h2 class="editorial-h2">Five strokes. Complete control.</h2>
+          </div>
+          <p class="editorial-lead">
+            Select a gesture to inspect its stroke path, then activate InkOS and draw directly inside the canvas below.
+          </p>
         </div>
 
-        <!-- Gesture Grid Cards -->
-        <div class="gesture-playground-grid" style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-bottom: 24px;">
-          <div class="playground-gesture-card active" data-gesture="circle" style="background: var(--bg-graphite); border: 2px solid var(--color-cyan); border-radius: var(--radius-normal); padding: 20px 16px; text-align: center; cursor: pointer; transition: all 0.3s ease; position: relative; box-shadow: var(--glass-shadow);">
-            <div class="gesture-anim-svg" style="height: 50px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px;">
-              <svg width="40" height="40" viewBox="0 0 40 40">
-                <circle cx="20" cy="20" r="14" fill="none" stroke="var(--color-cyan)" stroke-width="3" stroke-dasharray="100" stroke-dashoffset="0" class="svg-circle-path"></circle>
+        <div class="gesture-playground-grid">
+          <button type="button" class="playground-gesture-card active" data-gesture="circle">
+            <div class="gesture-anim-svg">
+              <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+                <circle cx="22" cy="22" r="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="100" stroke-dashoffset="0" class="svg-circle-path"></circle>
               </svg>
             </div>
-            <strong style="display: block; font-size: 0.9rem; margin-bottom: 4px;">⭕ Circle</strong>
-            <span style="font-size: 0.75rem; color: var(--text-secondary); display: block;">Select Area</span>
-          </div>
+            <span class="gesture-card-code">01 / CIRCLE</span>
+            <strong class="gesture-card-title">Select</strong>
+            <span class="gesture-card-sub">Isolate text, math, or media</span>
+          </button>
 
-          <div class="playground-gesture-card" data-gesture="underline" style="background: var(--bg-graphite); border: 1px solid var(--glass-border); border-radius: var(--radius-normal); padding: 20px 16px; text-align: center; cursor: pointer; transition: all 0.3s ease;">
-            <div class="gesture-anim-svg" style="height: 50px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px;">
-              <svg width="40" height="40" viewBox="0 0 40 40">
-                <path d="M 8 24 Q 20 28 32 24" fill="none" stroke="var(--text-secondary)" stroke-width="3" stroke-dasharray="50" stroke-dashoffset="0" class="svg-underline-path"></path>
+          <button type="button" class="playground-gesture-card" data-gesture="underline">
+            <div class="gesture-anim-svg">
+              <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+                <path d="M 6 26 Q 22 30 38 25" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="60" stroke-dashoffset="0" class="svg-underline-path"></path>
               </svg>
             </div>
-            <strong style="display: block; font-size: 0.9rem; margin-bottom: 4px;">〰 Underline</strong>
-            <span style="font-size: 0.75rem; color: var(--text-secondary); display: block;">Focus/Explain</span>
-          </div>
+            <span class="gesture-card-code">02 / UNDERLINE</span>
+            <strong class="gesture-card-title">Understand</strong>
+            <span class="gesture-card-sub">Translate, define, or explain</span>
+          </button>
 
-          <div class="playground-gesture-card" data-gesture="arrow" style="background: var(--bg-graphite); border: 1px solid var(--glass-border); border-radius: var(--radius-normal); padding: 20px 16px; text-align: center; cursor: pointer; transition: all 0.3s ease;">
-            <div class="gesture-anim-svg" style="height: 50px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px;">
-              <svg width="40" height="40" viewBox="0 0 40 40">
-                <path d="M 8 20 L 30 20 M 24 14 L 30 20 L 24 26" fill="none" stroke="var(--text-secondary)" stroke-width="3" stroke-dasharray="50" stroke-dashoffset="0" class="svg-arrow-path"></path>
+          <button type="button" class="playground-gesture-card" data-gesture="arrow">
+            <div class="gesture-anim-svg">
+              <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+                <path d="M 6 22 L 36 22 M 28 14 L 36 22 L 28 30" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="60" stroke-dashoffset="0" class="svg-arrow-path"></path>
               </svg>
             </div>
-            <strong style="display: block; font-size: 0.9rem; margin-bottom: 4px;">→ Arrow</strong>
-            <span style="font-size: 0.75rem; color: var(--text-secondary); display: block;">Route/Send</span>
-          </div>
+            <span class="gesture-card-code">03 / ARROW</span>
+            <strong class="gesture-card-title">Connect</strong>
+            <span class="gesture-card-sub">Route content to an action</span>
+          </button>
 
-          <div class="playground-gesture-card" data-gesture="compare" style="background: var(--bg-graphite); border: 1px solid var(--glass-border); border-radius: var(--radius-normal); padding: 20px 16px; text-align: center; cursor: pointer; transition: all 0.3s ease;">
-            <div class="gesture-anim-svg" style="height: 50px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px;">
-              <svg width="40" height="40" viewBox="0 0 40 40">
-                <path d="M 10 20 L 30 20 M 16 14 L 10 20 L 16 26 M 24 14 L 30 20 L 24 26" fill="none" stroke="var(--text-secondary)" stroke-width="3" stroke-dasharray="60" stroke-dashoffset="0" class="svg-compare-path"></path>
+          <button type="button" class="playground-gesture-card" data-gesture="compare">
+            <div class="gesture-anim-svg">
+              <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+                <path d="M 8 22 L 36 22 M 15 15 L 8 22 L 15 29 M 29 15 L 36 22 L 29 29" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="80" stroke-dashoffset="0" class="svg-compare-path"></path>
               </svg>
             </div>
-            <strong style="display: block; font-size: 0.9rem; margin-bottom: 4px;">↔ Connect</strong>
-            <span style="font-size: 0.75rem; color: var(--text-secondary); display: block;">Compare Specs</span>
-          </div>
+            <span class="gesture-card-code">04 / DOUBLE</span>
+            <strong class="gesture-card-title">Compare</strong>
+            <span class="gesture-card-sub">Link two items side-by-side</span>
+          </button>
 
-          <div class="playground-gesture-card" data-gesture="tick" style="background: var(--bg-graphite); border: 1px solid var(--glass-border); border-radius: var(--radius-normal); padding: 20px 16px; text-align: center; cursor: pointer; transition: all 0.3s ease;">
-            <div class="gesture-anim-svg" style="height: 50px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px;">
-              <svg width="40" height="40" viewBox="0 0 40 40">
-                <path d="M 10 22 L 18 29 L 32 12" fill="none" stroke="var(--text-secondary)" stroke-width="3" stroke-dasharray="50" stroke-dashoffset="0" class="svg-tick-path"></path>
+          <button type="button" class="playground-gesture-card" data-gesture="tick">
+            <div class="gesture-anim-svg">
+              <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+                <path d="M 9 23 L 18 32 L 35 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="60" stroke-dashoffset="0" class="svg-tick-path"></path>
               </svg>
             </div>
-            <strong style="display: block; font-size: 0.9rem; margin-bottom: 4px;">✓ Check</strong>
-            <span style="font-size: 0.75rem; color: var(--text-secondary); display: block;">Save/Confirm</span>
-          </div>
+            <span class="gesture-card-code">05 / CHECK</span>
+            <strong class="gesture-card-title">Save</strong>
+            <span class="gesture-card-sub">Confirm and commit instantly</span>
+          </button>
         </div>
 
         <!-- Playground Sandbox Board -->
-        <div id="playground-sandbox-card" class="sim-screen-container" style="background: rgba(255,255,255,0.45); border: 1px solid var(--glass-border); border-radius: var(--radius-normal); padding: 28px; position: relative; box-shadow: var(--glass-shadow); backdrop-filter: var(--glass-blur); overflow: hidden; min-height: 240px;">
-          <!-- SVG Gesture Suggestion overlay -->
-          <div id="playground-guideline-overlay" style="position: absolute; inset: 0; pointer-events: none; z-index: 4; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%;">
-            <!-- Will render dynamic guiding overlays -->
-          </div>
-          
-          <!-- Instructions top right -->
-          <div id="sandbox-instruction-label" style="position: absolute; top: 12px; right: 20px; font-size: 0.78rem; font-weight: 600; color: var(--color-cyan); display: flex; align-items: center; gap: 6px;">
-            <span style="display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--color-cyan); animation: cursorPulse 1.5s infinite;"></span>
-            Draw gesture anywhere on element below
+        <div id="playground-sandbox-card" class="sim-screen-container" style="min-height: 230px;">
+          <div class="sandbox-board-header">
+            <span class="sandbox-board-label">Interactive Gesture Canvas</span>
+            <div id="sandbox-instruction-label" class="sandbox-live-hint">
+              <span class="sandbox-live-dot"></span>
+              <span>Press Ctrl + Space and draw over the element</span>
+            </div>
           </div>
 
-          <div id="playground-sandbox-content" style="min-height: 180px; display: flex; align-items: center; justify-content: center; width: 100%;">
-            <!-- Loaded context targets will render here -->
+          <div id="playground-guideline-overlay" style="position: absolute; inset: 0; pointer-events: none; z-index: 4; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%;"></div>
+
+          <div id="playground-sandbox-content" style="min-height: 150px; display: flex; align-items: center; justify-content: center; width: 100%; position: relative; z-index: 2;"></div>
+        </div>
+      </section>
+
+      <!-- 03 — UNDERSTAND IT (CONTEXT ADAPTATION & LIVE PIPELINE) -->
+      <section class="section-band-offwhite" id="section-understand-it">
+        <div class="section-shell">
+          <div class="section-header-asymmetric">
+            <div>
+              <div class="section-eyebrow">
+                <span class="section-eyebrow-num">03</span>
+                <span>UNDERSTAND IT</span>
+              </div>
+              <h2 class="editorial-h2">One gesture. Different intent.</h2>
+            </div>
+            <p class="editorial-lead">
+              The circle stays identical. InkOS inspects what sits beneath your stroke and routes the right capability automatically.
+            </p>
+          </div>
+
+          <!-- Context Adaptation Showcase -->
+          <div class="intent-showcase-container">
+            <div class="intent-tabs-col">
+              <button class="intent-tab-btn active" data-intent="math">
+                <strong class="intent-tab-title">Math Equation</strong>
+                <span class="intent-tab-sub">Circle 125 × 8 -&gt; Calculate</span>
+              </button>
+              <button class="intent-tab-btn" data-intent="translate">
+                <strong class="intent-tab-title">Foreign Language</strong>
+                <span class="intent-tab-sub">Circle "Bonjour" -&gt; Translate</span>
+              </button>
+              <button class="intent-tab-btn" data-intent="event">
+                <strong class="intent-tab-title">Meeting Schedule</strong>
+                <span class="intent-tab-sub">Circle "Friday 4 PM" -&gt; Calendar</span>
+              </button>
+              <button class="intent-tab-btn" data-intent="code">
+                <strong class="intent-tab-title">Developer Code</strong>
+                <span class="intent-tab-sub">Circle snippet -&gt; Explain Logic</span>
+              </button>
+              <button class="intent-tab-btn" data-intent="products">
+                <strong class="intent-tab-title">Product Specification</strong>
+                <span class="intent-tab-sub">Circle pair -&gt; Compare Specs</span>
+              </button>
+            </div>
+
+            <div class="intent-stage-panel">
+              <div id="intent-sim-screen" style="width: 100%; text-align: center; display: flex; flex-direction: column; gap: 16px; align-items: center; justify-content: center;"></div>
+              <canvas id="intent-sim-canvas" width="460" height="280" style="position: absolute; inset: 0; pointer-events: none; z-index: 3; width: 100%; height: 100%;"></canvas>
+            </div>
+          </div>
+
+          <!-- Live Intent Pipeline -->
+          <div class="pipeline-shell">
+            <div class="section-eyebrow" style="margin-bottom: 12px;">
+              <span class="section-eyebrow-num">PIPELINE</span>
+              <span>WHAT HAPPENS AFTER YOU DRAW</span>
+            </div>
+
+            <div class="pipeline-tabs-row">
+              <button class="pipeline-tab-btn active" data-pipeline="meeting">Meeting Schedule</button>
+              <button class="pipeline-tab-btn" data-pipeline="math">Equation</button>
+              <button class="pipeline-tab-btn" data-pipeline="french">French Text</button>
+              <button class="pipeline-tab-btn" data-pipeline="code">Code Block</button>
+              <button class="pipeline-tab-btn" data-pipeline="product">Product Comparison</button>
+            </div>
+
+            <div class="pipeline-flow-wrapper">
+              <div class="pipeline-node" id="node-stroke">
+                <span class="pipeline-step-label">01 · User Stroke</span>
+                <strong class="pipeline-step-val" id="pipe-val-stroke" style="color: var(--ink-blue);">Circle</strong>
+              </div>
+
+              <div class="pipeline-node" id="node-selection">
+                <span class="pipeline-step-label">02 · Content</span>
+                <strong class="pipeline-step-val" id="pipe-val-content">"Friday at 3 PM"</strong>
+              </div>
+
+              <div class="pipeline-node" id="node-context">
+                <span class="pipeline-step-label">03 · Context</span>
+                <strong class="pipeline-step-val" id="pipe-val-context">Future Event</strong>
+              </div>
+
+              <div class="pipeline-node" id="node-intent">
+                <span class="pipeline-step-label">04 · Intent Engine</span>
+                <strong class="pipeline-step-val" id="pipe-val-intent" style="color: var(--ink-blue);">Schedule Calendar</strong>
+              </div>
+
+              <div class="pipeline-node" id="node-action">
+                <span class="pipeline-step-label">05 · Action Options</span>
+                <div style="display: flex; gap: 6px; flex-wrap: wrap; font-size: 0.76rem;" id="pipe-val-actions">
+                  <span style="background: var(--accent-terracotta-soft); color: var(--accent-terracotta); padding: 3px 8px; border-radius: 6px; font-weight: 600;">Calendar</span>
+                  <span style="background: var(--bg-ivory); border: 1px solid var(--border-warm); color: var(--text-olive); padding: 3px 8px; border-radius: 6px;">Reminder</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- One Gesture Different Intent Section -->
-      <section class="different-intent-section" style="max-width: 1000px; margin: 80px auto; padding: 0 40px;">
-        <div style="text-align: center; margin-bottom: 36px;">
-          <h2 style="font-size: 2.2rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 12px;">ONE GESTURE.<br>DIFFERENT INTENT.</h2>
-          <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto; font-size: 0.95rem;">InkOS remains incredibly simple. The gesture stays circle, but the intelligence adapts automatically based on the content underneath.</p>
+      <!-- INKOS LAB — INTERACTIVE PRODUCT ENVIRONMENT -->
+      <section class="section-shell" id="simulator-section">
+        <div class="section-header-asymmetric">
+          <div>
+            <div class="section-eyebrow">
+              <span class="section-eyebrow-num">LAB</span>
+              <span>LIVE WORKSPACE</span>
+            </div>
+            <h2 class="editorial-h2">Test the live InkOS engine.</h2>
+          </div>
+          <p class="editorial-lead">
+            Every element inside this workspace is wired to the real gesture, context, and intent pipeline. Activate the overlay and draw directly over any block.
+          </p>
         </div>
 
-        <!-- Showcase tabs -->
-        <div class="intent-showcase-container" style="background: rgba(255,255,255,0.45); border: 1px solid var(--glass-border); border-radius: var(--radius-normal); padding: 32px; box-shadow: var(--glass-shadow); backdrop-filter: var(--glass-blur); display: grid; grid-template-columns: 1fr 1.3fr; gap: 32px; align-items: center;">
-          <!-- Tab links -->
-          <div style="display: flex; flex-direction: column; gap: 10px;">
-            <button class="intent-tab-btn active" data-intent="math" style="text-align: left; background: var(--bg-graphite); border: 1px solid var(--glass-border); border-radius: var(--radius-inner); padding: 14px 20px; cursor: pointer; transition: all 0.25s ease;">
-              <strong style="display: block; font-size: 0.95rem; margin-bottom: 2px; color: var(--color-cyan);">🧮 Math Equation</strong>
-              <span style="font-size: 0.78rem; color: var(--text-secondary);">Circle 125 × 8 ➔ Calculate</span>
-            </button>
-            <button class="intent-tab-btn" data-intent="translate" style="text-align: left; background: transparent; border: 1px solid transparent; border-radius: var(--radius-inner); padding: 14px 20px; cursor: pointer; transition: all 0.25s ease; width: 100%;">
-              <strong style="display: block; font-size: 0.95rem; margin-bottom: 2px;">🌍 Foreign Language</strong>
-              <span style="font-size: 0.78rem; color: var(--text-secondary);">Circle "Bonjour" ➔ Translate</span>
-            </button>
-            <button class="intent-tab-btn" data-intent="event" style="text-align: left; background: transparent; border: 1px solid transparent; border-radius: var(--radius-inner); padding: 14px 20px; cursor: pointer; transition: all 0.25s ease; width: 100%;">
-              <strong style="display: block; font-size: 0.95rem; margin-bottom: 2px;">📅 Meeting Schedule</strong>
-              <span style="font-size: 0.78rem; color: var(--text-secondary);">Circle "Friday 3 PM" ➔ Add Calendar</span>
-            </button>
-            <button class="intent-tab-btn" data-intent="code" style="text-align: left; background: transparent; border: 1px solid transparent; border-radius: var(--radius-inner); padding: 14px 20px; cursor: pointer; transition: all 0.25s ease; width: 100%;">
-              <strong style="display: block; font-size: 0.95rem; margin-bottom: 2px;">⚡ Developer Code</strong>
-              <span style="font-size: 0.78rem; color: var(--text-secondary);">Circle "console.log" ➔ Explain Code</span>
-            </button>
-            <button class="intent-tab-btn" data-intent="products" style="text-align: left; background: transparent; border: 1px solid transparent; border-radius: var(--radius-inner); padding: 14px 20px; cursor: pointer; transition: all 0.25s ease; width: 100%;">
-              <strong style="display: block; font-size: 0.95rem; margin-bottom: 2px;">⚖️ Product Specification</strong>
-              <span style="font-size: 0.78rem; color: var(--text-secondary);">Circle two watches ➔ Compare specs</span>
+        <div id="hero-digital-screen" class="lab-workspace">
+          <div class="lab-toolbar">
+            <div class="lab-toolbar-left">
+              <inkos-logo size="18px"></inkos-logo>
+              <span class="lab-toolbar-title">InkOS Interactive Lab · Real-Time Pipeline</span>
+            </div>
+            <button id="hero-try-inkos" class="btn-primary" style="padding: 9px 18px; font-size: 0.82rem;">
+              <span>Activate InkOS Overlay (Ctrl + Space)</span>
             </button>
           </div>
 
-          <!-- Simulation display area -->
-          <div style="background: white; border: 1px solid rgba(0,0,0,0.06); border-radius: var(--radius-inner); height: 260px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; padding: 24px; box-shadow: inset 0 2px 8px rgba(0,0,0,0.02);">
-            <div id="intent-sim-screen" style="width: 100%; text-align: center; display: flex; flex-direction: column; gap: 20px; align-items: center; justify-content: center;">
-              <!-- Injected elements -->
-            </div>
-            <!-- Canvas layer overlaying to simulate ink circle stroke -->
-            <canvas id="intent-sim-canvas" width="400" height="260" style="position: absolute; inset: 0; pointer-events: none; z-index: 3; width: 100%; height: 100%;"></canvas>
-          </div>
-        </div>
-      </section>
-
-      <!-- Live Intent Engine Section -->
-      <section class="intent-engine-section" style="max-width: 1000px; margin: 80px auto; padding: 0 40px;">
-        <div style="text-align: center; margin-bottom: 40px;">
-          <h2 style="font-size: 2.2rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 12px;">WHAT HAPPENS AFTER YOU DRAW?</h2>
-          <p style="color: var(--text-secondary); font-size: 0.95rem;">Watch the InkOS pipeline map your raw drawing points to real contextual outcomes.</p>
-        </div>
-
-        <div style="background: rgba(255,255,255,0.45); border: 1px solid var(--glass-border); border-radius: var(--radius-normal); padding: 32px; box-shadow: var(--glass-shadow); backdrop-filter: var(--glass-blur);">
-          <!-- Tabs selection of visualizer scenarios -->
-          <div style="display: flex; gap: 10px; justify-content: center; margin-bottom: 30px; border-bottom: 1px solid var(--glass-border); padding-bottom: 16px; flex-wrap: wrap;">
-            <button class="pipeline-tab-btn active" data-pipeline="meeting" style="background: var(--bg-graphite); border: 1px solid var(--glass-border); font-size: 0.82rem; padding: 8px 16px; border-radius: 20px; cursor: pointer; font-weight: 600;">Meeting Schedule</button>
-            <button class="pipeline-tab-btn" data-pipeline="math" style="background: transparent; border: 1px solid transparent; font-size: 0.82rem; padding: 8px 16px; border-radius: 20px; cursor: pointer; color: var(--text-secondary); font-weight: 600;">Equation</button>
-            <button class="pipeline-tab-btn" data-pipeline="french" style="background: transparent; border: 1px solid transparent; font-size: 0.82rem; padding: 8px 16px; border-radius: 20px; cursor: pointer; color: var(--text-secondary); font-weight: 600;">French Text</button>
-            <button class="pipeline-tab-btn" data-pipeline="code" style="background: transparent; border: 1px solid transparent; font-size: 0.82rem; padding: 8px 16px; border-radius: 20px; cursor: pointer; color: var(--text-secondary); font-weight: 600;">Code Block</button>
-            <button class="pipeline-tab-btn" data-pipeline="product" style="background: transparent; border: 1px solid transparent; font-size: 0.82rem; padding: 8px 16px; border-radius: 20px; cursor: pointer; color: var(--text-secondary); font-weight: 600;">Products comparison</button>
-          </div>
-
-          <!-- Flow steps graphics -->
-          <div class="pipeline-flow-wrapper" style="display: flex; justify-content: space-between; align-items: center; position: relative; gap: 10px; flex-wrap: wrap;">
-            
-            <!-- Step 1: User Stroke -->
-            <div class="pipeline-node" id="node-stroke" style="flex: 1; min-width: 140px; text-align: center; padding: 16px 12px; background: white; border: 1px solid rgba(0,0,0,0.06); border-radius: var(--radius-inner); position: relative; z-index: 2; transition: all 0.3s ease;">
-              <div style="font-size: 0.7rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 6px;">1. User Stroke</div>
-              <strong style="font-size: 0.82rem; color: var(--color-cyan);" id="pipe-val-stroke">Circle ⭕</strong>
-            </div>
-
-            <!-- Arrow connector -->
-            <div class="pipeline-arrow" style="width: 20px; height: 2px; background: rgba(0,0,0,0.08); position: relative;"></div>
-
-            <!-- Step 2: Content Selection -->
-            <div class="pipeline-node" id="node-selection" style="flex: 1; min-width: 140px; text-align: center; padding: 16px 12px; background: white; border: 1px solid rgba(0,0,0,0.06); border-radius: var(--radius-inner); position: relative; z-index: 2; transition: all 0.3s ease;">
-              <div style="font-size: 0.7rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 6px;">2. Content</div>
-              <strong style="font-size: 0.82rem;" id="pipe-val-content">"Interview - Fri 3 PM"</strong>
-            </div>
-
-            <!-- Arrow connector -->
-            <div class="pipeline-arrow" style="width: 20px; height: 2px; background: rgba(0,0,0,0.08); position: relative;"></div>
-
-            <!-- Step 3: Context Detection -->
-            <div class="pipeline-node" id="node-context" style="flex: 1; min-width: 140px; text-align: center; padding: 16px 12px; background: white; border: 1px solid rgba(0,0,0,0.06); border-radius: var(--radius-inner); position: relative; z-index: 2; transition: all 0.3s ease;">
-              <div style="font-size: 0.7rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 6px;">3. Context</div>
-              <strong style="font-size: 0.82rem; color: #C084FC;" id="pipe-val-context">📅 Future Event</strong>
-            </div>
-
-            <!-- Arrow connector -->
-            <div class="pipeline-arrow" style="width: 20px; height: 2px; background: rgba(0,0,0,0.08); position: relative;"></div>
-
-            <!-- Step 4: Intent Engine -->
-            <div class="pipeline-node" id="node-intent" style="flex: 1; min-width: 140px; text-align: center; padding: 16px 12px; background: white; border: 1px solid rgba(0,0,0,0.06); border-radius: var(--radius-inner); position: relative; z-index: 2; transition: all 0.3s ease;">
-              <div style="font-size: 0.7rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 6px; display: flex; align-items: center; justify-content: center; gap: 4px;">
-                <inkos-logo size="12px"></inkos-logo>
-                4. Intent
-              </div>
-              <strong style="font-size: 0.82rem; color: var(--color-cyan);" id="pipe-val-intent">Route Calendar</strong>
-            </div>
-
-            <!-- Arrow connector -->
-            <div class="pipeline-arrow" style="width: 20px; height: 2px; background: rgba(0,0,0,0.08); position: relative;"></div>
-
-            <!-- Step 5: Action Result -->
-            <div class="pipeline-node" id="node-action" style="flex: 1.1; min-width: 150px; text-align: center; padding: 16px 12px; background: white; border: 1px solid rgba(0,0,0,0.06); border-radius: var(--radius-inner); position: relative; z-index: 2; transition: all 0.3s ease;">
-              <div style="font-size: 0.7rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 6px;">5. Action Options</div>
-              <div style="display: flex; gap: 4px; justify-content: center; font-size: 0.75rem;" id="pipe-val-actions">
-                <span style="background: rgba(0, 122, 255, 0.08); color: var(--color-cyan); padding: 2px 6px; border-radius: 4px; font-weight: 600;">Calendar</span>
-                <span style="background: rgba(0,0,0,0.04); color: var(--text-secondary); padding: 2px 6px; border-radius: 4px;">Reminder</span>
-              </div>
-            </div>
-            
-          </div>
-        </div>
-      </section>
-
-      <!-- INKOS LAB Playground Sandbox Section -->
-      <section class="features-section" id="simulator-section" style="padding-top: 40px; padding-bottom: 80px; max-width: 1000px; margin: 0 auto;">
-        <div style="text-align: center; margin-bottom: 40px;">
-          <div class="hero-badge" style="margin-bottom: 8px;">InkOS Sandbox</div>
-          <h2 style="font-size: 2.2rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 12px;">INKOS LAB</h2>
-          <p style="color: var(--text-secondary); font-size: 0.95rem; max-width: 600px; margin: 0 auto;">A place to try the interaction language yourself. Press <strong>Ctrl + Space</strong> or click the trigger button below to activate the overlay sheet and draw naturally.</p>
-        </div>
-
-        <div id="hero-digital-screen" class="sim-screen-container" style="background: rgba(255, 255, 255, 0.45); border: 1px solid var(--glass-border); border-radius: var(--radius-normal); box-shadow: var(--glass-shadow); padding: 24px; position: relative; overflow: hidden; backdrop-filter: blur(15px);">
-          
-          <!-- Screen Header toolbar -->
-          <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(0,0,0,0.06); padding-bottom: 12px; margin-bottom: 20px;">
-            <div style="display: flex; gap: 6px;">
-              <span style="width: 10px; height: 10px; border-radius: 50%; background: #FF5F56; display: inline-block;"></span>
-              <span style="width: 10px; height: 10px; border-radius: 50%; background: #FFBD2E; display: inline-block;"></span>
-              <span style="width: 10px; height: 10px; border-radius: 50%; background: #27C93F; display: inline-block;"></span>
-            </div>
-            <div style="font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); letter-spacing: 0.5px; text-transform: uppercase; display: flex; align-items: center; gap: 8px;">
-              <inkos-logo size="16px"></inkos-logo>
-              Interactive Sandbox Workspace
-            </div>
-            <button id="hero-try-inkos" class="btn-primary" style="font-size: 0.75rem; padding: 6px 14px; border-radius: 20px; box-shadow: none; margin: 0; background: var(--color-cyan); color: white; border: none; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 4px;">
-              Activate InkOS (Draw) 🖎
-            </button>
-          </div>
-
-          <!-- Digital Content Grid -->
-          <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px;">
-            <!-- Column 1: Text, Translate and Equation -->
-            <div style="display: flex; flex-direction: column; gap: 16px;">
-              
-              <!-- Target 1: English Event Text -->
-              <div class="inkos-target" id="txt-event-lab" data-inkos-type="text" data-inkos-content="Design Hand-off: Friday at 3:00 PM" style="background: #FFFFFF; border: 1px solid var(--glass-border); border-radius: var(--radius-inner); padding: 16px; font-size: 0.9rem; line-height: 1.5; color: var(--text-primary);">
-                📅 <strong>Schedule:</strong> Design Hand-off: Friday at 3:00 PM
+          <div class="lab-grid">
+            <!-- Left Column: Schedule, Language, Math -->
+            <div class="lab-col">
+              <div class="inkos-target" id="txt-event-lab" data-inkos-type="text" data-inkos-content="Design Hand-off: Friday at 3:00 PM">
+                <span class="lab-target-label">Meeting Note · Text</span>
+                <div style="font-size: 0.98rem; font-weight: 500; color: var(--ink-charcoal);">
+                  Schedule: Design Hand-off: Friday at 3:00 PM
+                </div>
               </div>
 
-              <!-- Target 2: French Sentence -->
-              <div class="inkos-target" id="txt-fr-hero" data-inkos-type="text" data-inkos-content="La technologie moderne doit simplifier la vie humaine et inspirer la créativité." data-inkos-metadata='{"language": "fr"}' style="background: #FFFFFF; border: 1px solid var(--glass-border); border-radius: var(--radius-inner); padding: 16px; font-size: 0.9rem; line-height: 1.4; color: var(--text-primary);">
-                🇫🇷 La technologie moderne doit simplifier la vie humaine et inspirer la créativité.
+              <div class="inkos-target" id="txt-fr-hero" data-inkos-type="text" data-inkos-content="La technologie moderne doit simplifier la vie humaine et inspirer la créativité." data-inkos-metadata='{"language": "fr"}'>
+                <span class="lab-target-label">French Excerpt · FR -&gt; EN</span>
+                <div style="font-size: 0.98rem; font-weight: 500; color: var(--ink-charcoal); line-height: 1.5;">
+                  La technologie moderne doit simplifier la vie humaine et inspirer la créativité.
+                </div>
               </div>
 
-              <!-- Target 3: Equation Box -->
-              <div class="inkos-target" id="eq-hero" data-inkos-type="math" data-inkos-content="125 * 8" style="background: #FFFFFF; border: 1px solid var(--glass-border); border-radius: var(--radius-inner); padding: 18px 24px; font-size: 1.5rem; font-family: var(--font-mono); font-weight: 600; text-align: center; color: var(--color-cyan);">
-                125 × 8
+              <div class="inkos-target" id="eq-hero" data-inkos-type="math" data-inkos-content="125 * 8">
+                <span class="lab-target-label">Expression · Math</span>
+                <div style="font-size: 1.75rem; font-family: var(--font-mono); font-weight: 600; color: var(--ink-blue);">
+                  125 × 8
+                </div>
               </div>
-
             </div>
 
-            <!-- Column 2: Code and Products -->
-            <div style="display: flex; flex-direction: column; gap: 16px;">
-              
-              <!-- Target 4: Code Block -->
-              <pre id="code-lab" class="inkos-target code-card" data-inkos-type="code" data-inkos-content="function add(a, b) { return a + b; }" style="margin: 0; background: #FFFFFF; border: 1px solid var(--glass-border); border-radius: var(--radius-inner); padding: 12px; font-size: 0.78rem; font-family: var(--font-mono); color: var(--text-primary); max-height: 80px; overflow: hidden;"><code>function add(a, b) {
+            <!-- Right Column: Code, Products, Tip -->
+            <div class="lab-col">
+              <pre id="code-lab" class="inkos-target code-card" data-inkos-type="code" data-inkos-content="function add(a, b) { return a + b; }" style="margin: 0; font-family: var(--font-mono); font-size: 0.84rem; color: var(--ink-charcoal); overflow-x: auto;"><span class="lab-target-label">Snippet · JavaScript</span><code>function add(a, b) {
   return a + b;
 }</code></pre>
 
-              <!-- Target 5: Two Product Cards side-by-side for comparison -->
-              <div style="display: flex; gap: 12px; width: 100%;">
-                
-                <!-- Product A -->
-                <div class="sim-product-card inkos-target" id="prod-a-hero" data-inkos-type="image" data-inkos-content="Heritage Automatic Watch" data-inkos-metadata='{"price": "$249.00", "type": "Automatic"}' style="background: #FFFFFF; border: 1px solid var(--glass-border); border-radius: var(--radius-normal); padding: 12px; display: flex; flex-direction: column; gap: 6px; flex: 1;">
-                  <div class="product-image-frame" style="width: 100%; height: 80px; background: rgba(0,0,0,0.03); border-radius: var(--radius-inner); overflow: hidden; display: flex; align-items: center; justify-content: center;">
-                    <img src="/heritage_watch.jpg" alt="Heritage Watch" style="max-height: 95%; max-width: 95%; object-fit: contain;" />
+              <div class="lab-products-row">
+                <div class="sim-product-card inkos-target" id="prod-a-hero" data-inkos-type="image" data-inkos-content="Heritage Automatic Watch" data-inkos-metadata='{"price": "$249.00", "type": "Automatic"}'>
+                  <div class="product-image-frame">
+                    <img src="/heritage_watch.jpg" alt="Heritage Automatic Watch" />
                   </div>
-                  <div style="display: flex; flex-direction: column; font-size: 0.72rem; font-weight: 600; gap: 1px;">
-                    <span>Heritage Automatic</span>
-                    <span style="color: var(--color-cyan);">$249.00</span>
+                  <div style="display: flex; justify-content: space-between; align-items: baseline; font-size: 0.84rem;">
+                    <strong>Heritage Automatic</strong>
+                    <span style="font-family: var(--font-mono); color: var(--ink-blue); font-weight: 600;">$249</span>
                   </div>
                 </div>
 
-                <!-- Product B -->
-                <div class="sim-product-card inkos-target" id="prod-b-hero" data-inkos-type="image" data-inkos-content="Vanguard Smartwatch" data-inkos-metadata='{"price": "$199.00", "type": "Smartwatch"}' style="background: #FFFFFF; border: 1px solid var(--glass-border); border-radius: var(--radius-normal); padding: 12px; display: flex; flex-direction: column; gap: 6px; flex: 1;">
-                  <div class="product-image-frame" style="width: 100%; height: 80px; background: rgba(0,0,0,0.03); border-radius: var(--radius-inner); overflow: hidden; display: flex; align-items: center; justify-content: center;">
-                    <img src="/heritage_watch.jpg" alt="Vanguard Smartwatch" style="max-height: 95%; max-width: 95%; object-fit: contain; filter: hue-rotate(140deg);" />
+                <div class="sim-product-card inkos-target" id="prod-b-hero" data-inkos-type="image" data-inkos-content="Vanguard Smartwatch" data-inkos-metadata='{"price": "$199.00", "type": "Smartwatch"}'>
+                  <div class="product-image-frame">
+                    <img src="/heritage_watch.jpg" alt="Vanguard Smartwatch" style="filter: hue-rotate(140deg);" />
                   </div>
-                  <div style="display: flex; flex-direction: column; font-size: 0.72rem; font-weight: 600; gap: 1px;">
-                    <span>Vanguard Smart</span>
-                    <span style="color: var(--color-cyan);">$199.00</span>
+                  <div style="display: flex; justify-content: space-between; align-items: baseline; font-size: 0.84rem;">
+                    <strong>Vanguard Smart</strong>
+                    <span style="font-family: var(--font-mono); color: var(--ink-blue); font-weight: 600;">$199</span>
                   </div>
                 </div>
-
               </div>
 
-              <!-- Tip Instruction Banner inside Screen -->
-              <div style="background: rgba(0, 122, 255, 0.04); border: 1px solid rgba(0, 122, 255, 0.12); padding: 12px; border-radius: var(--radius-inner); font-size: 0.8rem; line-height: 1.45; color: var(--text-secondary);">
-                💡 <strong>Try Gestures:</strong> Click <strong>Activate InkOS</strong>. Circle Heritage Watch, circle Vanguard Watch, then connect them with a horizontal line <strong>↔</strong> to compare specs side-by-side!
+              <div class="lab-tip-bar">
+                <strong>Multi-object comparison:</strong> Activate InkOS, circle Heritage Automatic, circle Vanguard Smart, then draw a horizontal line between them to open a live spec comparison.
               </div>
-
-            </div>
-          </div>
-          
-        </div>
-      </section>
-
-      <!-- The Old Way vs InkOS Section -->
-      <section class="old-vs-new-section" style="max-width: 1000px; margin: 80px auto; padding: 0 40px;">
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; flex-wrap: wrap;">
-          <!-- Left Column: old way -->
-          <div style="background: rgba(0,0,0,0.02); border: 1px solid var(--glass-border); border-radius: var(--radius-normal); padding: 32px;">
-            <h3 style="color: var(--text-secondary); margin-bottom: 20px; font-weight: 600; font-size: 1.2rem;">THE OLD INTERACTION WAY</h3>
-            <ul style="list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 0.88rem; color: var(--text-muted);">
-              <li style="display: flex; gap: 10px; align-items: center;"><span style="color: var(--color-danger);">✕</span> See content of interest on screen</li>
-              <li style="display: flex; gap: 10px; align-items: center;"><span style="color: var(--color-danger);">✕</span> Take a screenshot or drag selection</li>
-              <li style="display: flex; gap: 10px; align-items: center;"><span style="color: var(--color-danger);">✕</span> Open a browser or calculator or notepad</li>
-              <li style="display: flex; gap: 10px; align-items: center;"><span style="color: var(--color-danger);">✕</span> Navigate to appropriate web prompt page</li>
-              <li style="display: flex; gap: 10px; align-items: center;"><span style="color: var(--color-danger);">✕</span> Paste content details and submit prompt</li>
-              <li style="display: flex; gap: 10px; align-items: center;"><span style="color: var(--color-danger);">✕</span> Copy outcome back to active program</li>
-            </ul>
-            <div style="margin-top: 24px; font-weight: 700; color: var(--color-danger); font-size: 0.85rem;">6 Steps | ~25 Seconds | Complete Context Disruption</div>
-          </div>
-
-          <!-- Right Column: InkOS way -->
-          <div style="background: var(--bg-graphite); border: 2px solid var(--color-cyan); border-radius: var(--radius-normal); padding: 32px; box-shadow: var(--glass-shadow);">
-            <h3 style="color: var(--text-primary); margin-bottom: 20px; font-weight: 700; font-size: 1.25rem;">THE INKOS WAY</h3>
-            <ul style="list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 0.9rem; color: var(--text-primary);">
-              <li style="display: flex; gap: 10px; align-items: center;"><span style="color: var(--color-success); font-weight: 900;">✓</span> See information</li>
-              <li style="display: flex; gap: 10px; align-items: center;"><span style="color: var(--color-success); font-weight: 900;">✓</span> Draw simple gesture directly over it</li>
-              <li style="display: flex; gap: 10px; align-items: center;"><span style="color: var(--color-success); font-weight: 900;">✓</span> InkOS understands context semantically</li>
-              <li style="display: flex; gap: 10px; align-items: center;"><span style="color: var(--color-success); font-weight: 900;">✓</span> Action resolves in-place without swapping tabs</li>
-            </ul>
-            <div style="margin-top: 24px; font-weight: 700; color: var(--color-cyan); font-size: 0.9rem;">2 Steps | ~2 Seconds | Zero Context Interruption</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Imagine This Storytelling Section -->
-      <section class="imagine-this-section" style="max-width: 1000px; margin: 80px auto; padding: 0 40px;">
-        <div style="text-align: center; margin-bottom: 40px;">
-          <h2 style="font-size: 2.2rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 12px;">YOU SEE IT. INKOS KNOWS WHAT TO DO.</h2>
-          <p style="color: var(--text-secondary); font-size: 0.95rem;">Experience realistic scenarios of fluid screen interaction.</p>
-        </div>
-
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
-          <div class="feature-glass-card" style="padding: 24px; text-align: left; display: flex; flex-direction: column; justify-content: space-between; min-height: 180px;">
-            <div>
-              <span style="font-size: 1.5rem; display: block; margin-bottom: 8px;">📅</span>
-              <strong style="display: block; margin-bottom: 4px; font-size: 0.95rem;">Confirm Appointment</strong>
-              <p style="font-size: 0.8rem; color: var(--text-secondary);">Draw ⭕ + ✓ over "Flight to Mumbai Aug 25 8 AM" to instantly add it to your calendar.</p>
-            </div>
-          </div>
-          <div class="feature-glass-card" style="padding: 24px; text-align: left; display: flex; flex-direction: column; justify-content: space-between; min-height: 180px;">
-            <div>
-              <span style="font-size: 1.5rem; display: block; margin-bottom: 8px;">🌍</span>
-              <strong style="display: block; margin-bottom: 4px; font-size: 0.95rem;">Translate Instantly</strong>
-              <p style="font-size: 0.8rem; color: var(--text-secondary);">Draw 〰 under a foreign text paragraph to pop a translation tooltip on the spot.</p>
-            </div>
-          </div>
-          <div class="feature-glass-card" style="padding: 24px; text-align: left; display: flex; flex-direction: column; justify-content: space-between; min-height: 180px;">
-            <div>
-              <span style="font-size: 1.5rem; display: block; margin-bottom: 8px;">⚖️</span>
-              <strong style="display: block; margin-bottom: 4px; font-size: 0.95rem;">Compare Products</strong>
-              <p style="font-size: 0.8rem; color: var(--text-secondary);">Draw ↔ connecting two product images to trigger a comparison spec table immediately.</p>
-            </div>
-          </div>
-          <div class="feature-glass-card" style="padding: 24px; text-align: left; display: flex; flex-direction: column; justify-content: space-between; min-height: 180px;">
-            <div>
-              <span style="font-size: 1.5rem; display: block; margin-bottom: 8px;">📤</span>
-              <strong style="display: block; margin-bottom: 4px; font-size: 0.95rem;">Connect & Share</strong>
-              <p style="font-size: 0.8rem; color: var(--text-secondary);">Draw ⭕ selection and arrow ➔ to Share target to send text blocks to friends.</p>
             </div>
           </div>
         </div>
       </section>
-    </div>
+
+      <!-- 04 — ACT ON IT (CONTEXTUAL OUTCOMES) -->
+      <section class="section-band-dark" id="section-act-on-it">
+        <div class="section-shell">
+          <div class="section-eyebrow">
+            <span class="section-eyebrow-num">04</span>
+            <span>ACT ON IT</span>
+          </div>
+          <h2 class="editorial-h2" style="max-width: 18ch;">
+            From raw ink to resolved outcome.
+          </h2>
+          <p class="editorial-lead" style="margin-top: 16px;">
+            InkOS executes real workflows across your screen—scheduling, translating, comparing, and sharing without breaking flow.
+          </p>
+
+          <div class="scenarios-editorial-grid">
+            <article class="scenario-editorial-card">
+              <div class="scenario-card-top">
+                <span class="scenario-gesture-tag">CIRCLE + CHECK</span>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="17" rx="2" stroke="#B56F50" stroke-width="1.75"/>
+                  <path d="M8 2v4M16 2v4M3 10h18" stroke="#B56F50" stroke-width="1.75" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="scenario-card-title">Confirm Appointment</h3>
+                <p class="scenario-card-desc">
+                  Circle and check "Flight to Mumbai Aug 25 8 AM" to parse date, time, and title directly into your calendar.
+                </p>
+              </div>
+            </article>
+
+            <article class="scenario-editorial-card">
+              <div class="scenario-card-top">
+                <span class="scenario-gesture-tag">UNDERLINE</span>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" stroke="#B56F50" stroke-width="1.75"/>
+                  <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" stroke="#B56F50" stroke-width="1.5"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="scenario-card-title">Translate Instantly</h3>
+                <p class="scenario-card-desc">
+                  Underline any foreign paragraph to surface an inline translation without opening a new tab or copying text.
+                </p>
+              </div>
+            </article>
+
+            <article class="scenario-editorial-card">
+              <div class="scenario-card-top">
+                <span class="scenario-gesture-tag">DOUBLE CONNECTION</span>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4" stroke="#B56F50" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="scenario-card-title">Compare Products</h3>
+                <p class="scenario-card-desc">
+                  Connect two product cards with a horizontal stroke to generate a side-by-side specification table on the spot.
+                </p>
+              </div>
+            </article>
+
+            <article class="scenario-editorial-card">
+              <div class="scenario-card-top">
+                <span class="scenario-gesture-tag">CIRCLE + ARROW</span>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" stroke="#B56F50" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="scenario-card-title">Connect &amp; Share</h3>
+                <p class="scenario-card-desc">
+                  Circle a block and draw an arrow toward a target to route notes, tasks, or snippets to collaborators immediately.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================================
+         TAB 2: SETTINGS & DIAGNOSTICS DASHBOARD
+         =================================================================== -->
     <div id="tab-dashboard" class="tab-content">
       <section class="settings-dashboard-container">
-        <h1>InkOS Settings Panel</h1>
-        <p style="color: var(--text-secondary); margin-top: 6px;">Customize operational shortcuts, active plugins, and local AI engines.</p>
+        <div class="section-eyebrow">
+          <span class="section-eyebrow-num">CONFIGURATION</span>
+          <span>SYSTEM PREFERENCES</span>
+        </div>
+        <h1>InkOS Control &amp; Diagnostics</h1>
+        <p style="color: var(--text-secondary); margin-top: 8px; max-width: 60ch;">
+          Configure global shortcuts, tune gesture thresholds, manage WASM plugins, and inspect live SDK telemetry.
+        </p>
 
         <div class="dashboard-layout">
-          <!-- Sidebar tabs -->
-          <nav class="dashboard-sidebar-nav">
+          <nav class="dashboard-sidebar-nav" aria-label="Settings sections">
             <button class="dash-nav-btn active" data-sub-tab="general">General</button>
             <button class="dash-nav-btn" data-sub-tab="gestures">Gestures</button>
             <button class="dash-nav-btn" data-sub-tab="plugins">Plugins</button>
@@ -435,10 +577,8 @@
             <button class="dash-nav-btn" data-sub-tab="diagnostics">Diagnostics</button>
           </nav>
 
-          <!-- Main Settings Form Viewports -->
           <div class="settings-viewport">
-            
-            <!-- Live diagnostics widgets dashboard -->
+            <!-- Live diagnostics widgets -->
             <div class="diagnostics-banner-grid">
               <div class="diag-widget-card">
                 <span class="stat-label">System Health</span>
@@ -449,21 +589,26 @@
                 <span class="diag-val-info" id="diag-ai-status">Active (Local Model)</span>
               </div>
               <div class="diag-widget-card">
-                <span class="stat-label">OCR & Web Search</span>
+                <span class="stat-label">OCR &amp; Web Search</span>
                 <span class="diag-val-success">Active</span>
               </div>
             </div>
 
             <!-- Settings Search filter -->
             <div class="settings-search-container">
-              <span class="settings-search-icon">🔍</span>
-              <input type="text" id="settings-search-bar" class="settings-search-input" placeholder="Search settings parameters (e.g. shortcut, sound)..." />
+              <span class="settings-search-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <input type="text" id="settings-search-bar" class="settings-search-input" placeholder="Search settings parameters (e.g. shortcut, sound)..." aria-label="Search settings" />
             </div>
 
             <!-- SUB-TAB: GENERAL -->
             <div id="sub-tab-general" class="settings-group">
               <h2>General Preferences</h2>
-              
+
               <div class="settings-row-inline">
                 <div class="settings-label-wrapper">
                   <label for="shortcut-select">Global Trigger Shortcut</label>
@@ -502,54 +647,52 @@
             <!-- SUB-TAB: GESTURES -->
             <div id="sub-tab-gestures" class="settings-group" style="display: none;">
               <h2>Gesture Engine Tuner</h2>
-              
+
               <div class="settings-row-inline">
                 <div class="settings-label-wrapper">
-                  <label>Circle Circularity Threshold</label>
-                  <span class="settings-desc">Sensibility coefficient to differentiate circles from loops.</span>
+                  <label for="circle-threshold">Circle Circularity Threshold</label>
+                  <span class="settings-desc">Sensitivity coefficient to differentiate circles from loops.</span>
                 </div>
-                <input type="text" class="text-input" value="0.20 (Optimal)" disabled style="text-align: right; max-width: 140px;" />
+                <input id="circle-threshold" type="text" class="text-input" value="0.20 (Optimal)" disabled style="text-align: right; max-width: 160px;" />
               </div>
 
-              <div class="settings-row-inline" style="margin-bottom: 24px;">
+              <div class="settings-row-inline" style="margin-bottom: 16px;">
                 <div class="settings-label-wrapper">
-                  <label>Underline Aspect Ratio</label>
+                  <label for="underline-ratio">Underline Aspect Ratio</label>
                   <span class="settings-desc">Minimum width-to-height ratio requirement to validate underlines.</span>
                 </div>
-                <input type="text" class="text-input" value="2.50" disabled style="text-align: right; max-width: 140px;" />
+                <input id="underline-ratio" type="text" class="text-input" value="2.50" disabled style="text-align: right; max-width: 160px;" />
               </div>
 
               <h2>Interactive Gesture Library</h2>
-              <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 15px;">Supported standard and custom gestures:</p>
-              <div class="gesture-library-grid" id="gesture-library-grid">
-                <!-- Dynamic cards with previews will be injected here by main.ts -->
-              </div>
+              <p style="font-size: 0.88rem; color: var(--text-secondary);">Supported standard and custom gestures:</p>
+              <div class="gesture-library-grid" id="gesture-library-grid"></div>
 
               <h2>Gesture Composer</h2>
-              <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 15px;">Draw a single stroke on the pad to record a new custom shape:</p>
-              
+              <p style="font-size: 0.88rem; color: var(--text-secondary);">Draw a single stroke on the pad to record a new custom shape:</p>
+
               <div class="gesture-composer-card">
                 <div class="composer-workspace">
                   <div class="composer-pad-container">
-                     <canvas class="composer-canvas" id="composer-canvas"></canvas>
-                     <div class="composer-controls" style="margin-top: 8px;">
-                       <button class="composer-btn-sm" id="composer-clear-btn" style="width: 100%;">Clear Workspace Pad</button>
-                     </div>
+                    <canvas class="composer-canvas" id="composer-canvas"></canvas>
+                    <div class="composer-controls" style="margin-top: 8px;">
+                      <button class="composer-btn-sm" id="composer-clear-btn" style="width: 100%;">Clear Workspace Pad</button>
+                    </div>
                   </div>
                   <div class="composer-form">
-                     <div class="settings-row" style="margin-bottom: 10px;">
-                       <label style="font-size: 0.82rem; font-weight: 600; color: var(--text-primary);">Gesture Call-Sign Name</label>
-                       <input type="text" id="composer-name-input" class="text-input" placeholder="e.g. triangle, star" style="max-width: 100%; font-size: 0.8rem; padding: 8px 12px;" />
-                     </div>
-                     <div class="settings-row" style="margin-bottom: 14px;">
-                       <label style="font-size: 0.82rem; font-weight: 600; color: var(--text-primary);">Assigned System Shortcut Action</label>
-                       <select id="composer-action-select" class="select-input" style="max-width: 100%; font-size: 0.8rem; padding: 8px 12px;">
-                         <option value="canvas_clear">Clear Screen Overlay</option>
-                         <option value="open_settings">Navigate to Settings Dashboard</option>
-                         <option value="math_solve">Trigger Math Calculation</option>
-                       </select>
-                     </div>
-                     <button class="btn-primary" id="composer-save-btn" style="width: 100%; font-size: 0.85rem; padding: 10px; border-radius: var(--radius-inner);">Save and Register Shape</button>
+                    <div class="settings-row" style="margin-bottom: 12px;">
+                      <label for="composer-name-input" style="font-size: 0.84rem; font-weight: 600; display: block; margin-bottom: 6px;">Gesture Call-Sign Name</label>
+                      <input type="text" id="composer-name-input" class="text-input" placeholder="e.g. triangle, star" style="width: 100%;" />
+                    </div>
+                    <div class="settings-row" style="margin-bottom: 16px;">
+                      <label for="composer-action-select" style="font-size: 0.84rem; font-weight: 600; display: block; margin-bottom: 6px;">Assigned System Shortcut Action</label>
+                      <select id="composer-action-select" class="select-input" style="width: 100%;">
+                        <option value="canvas_clear">Clear Screen Overlay</option>
+                        <option value="open_settings">Navigate to Settings Dashboard</option>
+                        <option value="math_solve">Trigger Math Calculation</option>
+                      </select>
+                    </div>
+                    <button class="btn-primary" id="composer-save-btn" style="width: 100%; font-size: 0.86rem; padding: 11px;">Save and Register Shape</button>
                   </div>
                 </div>
               </div>
@@ -558,14 +701,14 @@
             <!-- SUB-TAB: PLUGINS -->
             <div id="sub-tab-plugins" class="settings-group" style="display: none;">
               <h2>Registered Extension Plugins</h2>
-              <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 10px;">Select which developer plugin hooks load on overlay activation:</p>
-              
+              <p style="font-size: 0.88rem; color: var(--text-secondary);">Select which developer plugin hooks load on overlay activation:</p>
+
               <div class="checkbox-card-grid">
                 <label class="checkbox-row-card">
                   <input type="checkbox" id="plugin-finance" checked />
                   <div class="pill-label-wrapper">
-                    <strong>Finance & Markets (WASM)</strong>
-                    <span class="btn-desc">Currency converter converter ($150, 20 EUR) and market quotes ($AAPL, $TSLA).</span>
+                    <strong>Finance &amp; Markets (WASM)</strong>
+                    <span class="btn-desc">Currency converter ($150, 20 EUR) and market quotes ($AAPL, $TSLA).</span>
                   </div>
                 </label>
 
@@ -580,7 +723,7 @@
                 <label class="checkbox-row-card">
                   <input type="checkbox" id="plugin-travel" />
                   <div class="pill-label-wrapper">
-                    <strong>Travel Buddy & Maps (Unavailable)</strong>
+                    <strong>Travel Buddy &amp; Maps (Unavailable)</strong>
                     <span class="btn-desc">Detect hotel locations, airport flight statuses, and route overlays.</span>
                   </div>
                 </label>
@@ -589,8 +732,8 @@
 
             <!-- SUB-TAB: MODELS -->
             <div id="sub-tab-models" class="settings-group" style="display: none;">
-              <h2>Local & Cloud AI Providers</h2>
-              
+              <h2>Local &amp; Cloud AI Providers</h2>
+
               <div class="settings-row-inline">
                 <div class="settings-label-wrapper">
                   <label for="ai-select">Primary Reasoning Model</label>
@@ -606,17 +749,17 @@
             </div>
 
             <!-- SUB-TAB: DIAGNOSTICS -->
-            <div id="sub-tab-diagnostics" class="settings-group" style="display: none; flex-direction: column;">
+            <div id="sub-tab-diagnostics" class="settings-group" style="display: none;">
               <h2>SDK Developer Diagnostics</h2>
-              <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 10px;">Monitor real-time gestures heuristics, coordinate sample logs, and latency telemetry streams.</p>
-              
-              <div class="simulator-inspector" style="width: 100%; max-height: none; box-shadow: none; border: 1px solid var(--glass-border); background: transparent; padding: 18px; margin-top: 10px;">
-                <div class="inspector-header" style="border-bottom: 1px solid rgba(0,0,0,0.05); padding-bottom: 8px; font-size: 0.9rem; font-weight: 600; color: var(--text-primary); display: flex; justify-content: space-between;">
+              <p style="font-size: 0.88rem; color: var(--text-secondary);">Monitor real-time gesture heuristics, coordinate sample logs, and latency telemetry streams.</p>
+
+              <div class="simulator-inspector" style="width: 100%; border: 1px solid var(--border-hairline); border-radius: var(--radius-normal); padding: 18px;">
+                <div class="inspector-header" style="border-bottom: 1px solid var(--border-hairline); padding-bottom: 10px; font-size: 0.9rem; font-weight: 700; display: flex; justify-content: space-between;">
                   <span>SDK Diagnostics Telemetry</span>
-                  <span id="inspect-latency" style="color: var(--color-cyan);">READY</span>
+                  <span id="inspect-latency" style="font-family: var(--font-mono); color: var(--ink-blue);">READY</span>
                 </div>
 
-                <div class="inspector-stats-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 14px; margin-bottom: 14px;">
+                <div class="inspector-stats-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 16px 0;">
                   <div class="stat-widget">
                     <span class="stat-label">Points Count</span>
                     <span class="stat-value" id="metric-points">0</span>
@@ -631,35 +774,39 @@
                   </div>
                   <div class="stat-widget">
                     <span class="stat-label">Context Element</span>
-                    <span class="stat-value" id="metric-context" style="font-size: 0.8rem; color: #007AFF;">Empty screen</span>
+                    <span class="stat-value" id="metric-context" style="font-size: 0.84rem; color: var(--ink-blue);">Empty screen</span>
                   </div>
                 </div>
 
-                <div class="logs-title" style="margin-top: 14px; font-weight: 600; font-size: 0.8rem; text-transform: uppercase; color: var(--text-secondary);">Engine Process Stream</div>
-                <ul class="simulator-logs" id="log-list" style="margin-top: 8px; border: 1px solid var(--glass-border); border-radius: 8px; padding: 12px; max-height: 180px; overflow-y: auto; background: rgba(0,0,0,0.01); height: 180px;">
-                  <!-- Dynamic logs stream -->
-                </ul>
+                <div class="logs-title" style="margin-top: 14px; font-weight: 600; font-size: 0.76rem; font-family: var(--font-mono); text-transform: uppercase; color: var(--text-muted);">Engine Process Stream</div>
+                <ul class="simulator-logs" id="log-list" style="margin-top: 8px; border: 1px solid var(--border-hairline); border-radius: 8px; padding: 12px; max-height: 180px; overflow-y: auto; height: 180px;"></ul>
 
-                <div class="logs-title" style="margin-top: 14px; font-weight: 600; font-size: 0.8rem; text-transform: uppercase; color: var(--text-secondary);">JSON Pipeline Telemetry</div>
-                <pre class="inspector-data-box" id="raw-inspector" style="font-size: 0.7rem; color: #007AFF; font-family: var(--font-mono); max-height: 120px; overflow-y: auto; margin-top: 8px; border: 1px solid var(--glass-border); border-radius: 8px; padding: 12px; height: 120px; background: rgba(0,0,0,0.01);">// Ready. Draw anywhere on screen to stream...</pre>
+                <div class="logs-title" style="margin-top: 14px; font-weight: 600; font-size: 0.76rem; font-family: var(--font-mono); text-transform: uppercase; color: var(--text-muted);">JSON Pipeline Telemetry</div>
+                <pre class="inspector-data-box" id="raw-inspector" style="font-size: 0.74rem; color: var(--ink-blue); font-family: var(--font-mono); max-height: 130px; overflow-y: auto; margin-top: 8px; border: 1px solid var(--border-hairline); border-radius: 8px; padding: 12px; height: 130px; background: var(--ink-offwhite);">// Ready. Draw anywhere on screen to stream...</pre>
 
-                <div class="logs-title" style="margin-top: 14px; font-weight: 600; font-size: 0.8rem; text-transform: uppercase; color: var(--text-secondary);">Recent AI Actions (Replay Log)</div>
+                <div class="logs-title" style="margin-top: 14px; font-weight: 600; font-size: 0.76rem; font-family: var(--font-mono); text-transform: uppercase; color: var(--text-muted);">Recent AI Actions (Replay Log)</div>
                 <ul class="activity-list" id="activity-history-list" style="margin-top: 8px;">
-                  <li class="activity-item" style="color: var(--text-secondary); text-align: center; padding: 12px; font-style: italic;">
+                  <li class="activity-item" style="color: var(--text-secondary); justify-content: center; font-style: italic;">
                     No recent actions. Draw gestures on screen.
                   </li>
                 </ul>
               </div>
             </div>
-
           </div>
         </div>
       </section>
     </div>
 
-    <!-- TAB 3: ABOUT ROADMAP -->
+    <!-- ===================================================================
+         TAB 3: ABOUT / MANIFESTO & ROADMAP
+         =================================================================== -->
     <div id="tab-about" class="tab-content">
       <section class="about-section-container">
+        <div class="section-eyebrow">
+          <span class="section-eyebrow-num">MANIFESTO</span>
+          <span>PHILOSOPHY &amp; ARCHITECTURE</span>
+        </div>
+
         <header class="about-header">
           <h1>Operating Layer for Human Intent</h1>
         </header>
@@ -675,8 +822,12 @@
           By overlaying a universal, high-performance canvas directly above all running software, InkOS interprets coordinate intersections and matches drawing gestures in less than 10 milliseconds. Powered by a Rust core runtime, local on-device models, and WebAssembly plugin nodes, InkOS is built for speed and complete operational privacy.
         </p>
 
-        <h2 style="margin-top: 60px; font-size: 1.5rem; text-align: center;">Product Vision Roadmap</h2>
-        
+        <div class="section-eyebrow" style="margin-top: 56px;">
+          <span class="section-eyebrow-num">ROADMAP</span>
+          <span>ENGINEERING MILESTONES</span>
+        </div>
+        <h2 style="font-size: 2rem; font-weight: 800; letter-spacing: -0.03em;">Product Vision Roadmap</h2>
+
         <div class="roadmap-timeline">
           <div class="timeline-item">
             <div class="timeline-date">Q3 2026</div>
@@ -705,94 +856,154 @@
       </section>
     </div>
 
-    <!-- TAB 4: DOWNLOADS -->
+    <!-- ===================================================================
+         TAB 4: DOWNLOADS & DEVELOPER SDK
+         =================================================================== -->
     <div id="tab-downloads" class="tab-content">
-      <section class="downloads-section-container" style="text-align: center;">
-        <div style="display: flex; justify-content: center; margin-bottom: 16px;">
-          <inkos-logo size="80px"></inkos-logo>
+      <section class="downloads-section-container">
+        <div class="section-eyebrow">
+          <span class="section-eyebrow-num">DISTRIBUTION</span>
+          <span>CLIENTS &amp; SDK</span>
         </div>
-        <h1>Get InkOS</h1>
-        <p style="color: var(--text-secondary); margin-top: 8px;">Download native clients or install the standalone Developer SDK package.</p>
- 
+        <h1 class="editorial-h2">Get InkOS</h1>
+        <p class="editorial-lead" style="margin-top: 12px;">
+          Download native desktop clients or integrate the InkOS gesture and intent pipeline directly into your web application.
+        </p>
+
         <div class="downloads-grid">
-          
           <div class="download-card">
-            <span class="platform-name">🖥️ Windows Client</span>
-            <span class="platform-ver">v1.0.0-Beta | Windows 10/11</span>
+            <div>
+              <div class="platform-icon-box" style="margin-bottom: 18px;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M3 4.5L11 3.3V11.2H3V4.5ZM12.5 3.1L21 2V11.2H12.5V3.1ZM3 12.7H11V20.6L3 19.5V12.7ZM12.5 12.7H21V22L12.5 20.8V12.7Z" fill="currentColor"/>
+                </svg>
+              </div>
+              <span class="platform-name">Windows Client</span>
+              <span class="platform-ver">v1.0.0-Beta · Windows 10 / 11 (x64 &amp; ARM64)</span>
+            </div>
             <button class="download-btn" onclick="alert('Downloading Windows installer (simulated)')">Download .msi Installer</button>
           </div>
- 
+
           <div class="download-card">
-            <span class="platform-name">🍎 macOS Client</span>
-            <span class="platform-ver">v1.0.0-Beta | Apple Silicon M1/M2/M3</span>
+            <div>
+              <div class="platform-icon-box" style="margin-bottom: 18px;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M8 20h8M12 17v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <span class="platform-name">macOS Client</span>
+              <span class="platform-ver">v1.0.0-Beta · Apple Silicon M1–M4</span>
+            </div>
             <button class="download-btn" onclick="alert('Downloading macOS DMG package (simulated)')">Download .dmg Installer</button>
           </div>
- 
+
           <div class="download-card">
-            <span class="platform-name">📦 Developer SDK</span>
-            <span class="platform-ver">npm package | TypeScript / Node.js</span>
+            <div>
+              <div class="platform-icon-box" style="margin-bottom: 18px;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span class="platform-name">Developer SDK</span>
+              <span class="platform-ver">npm package · TypeScript / WebAssembly</span>
+            </div>
             <button class="download-btn" onclick="alert('Developer setup guides copied to clipboard (simulated)')">npm i @inkos/core-sdk</button>
           </div>
- 
         </div>
       </section>
     </div>
- 
-    <!-- Master Footer -->
-    <footer class="master-footer" style="padding: 40px 20px; display: flex; flex-direction: column; align-items: center; gap: 16px; border-top: 1px solid var(--glass-border);">
-      <div style="display: flex; align-items: center; gap: 10px;">
-        <inkos-logo size="36px"></inkos-logo>
-        <span style="font-weight: 800; font-size: 1.5rem; letter-spacing: -1px; color: var(--text-primary);">InkOS</span>
+
+    <!-- ===================================================================
+         MASTER FOOTER
+         =================================================================== -->
+    <footer class="master-footer">
+      <div class="footer-inner">
+        <div>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <inkos-logo size="34px"></inkos-logo>
+            <span style="font-weight: 800; font-size: 1.4rem; letter-spacing: -0.04em;">InkOS</span>
+          </div>
+          <div class="footer-tagline">EVERY SCREEN. ONE LANGUAGE.</div>
+          <div class="footer-sub">DRAW. THINK. DONE.</div>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Product</div>
+          <ul class="footer-links">
+            <li><button class="footer-link-btn" onclick="document.querySelector('[data-tab-id=tab-home]').click()">Overview</button></li>
+            <li><button class="footer-link-btn" onclick="document.getElementById('simulator-section')?.scrollIntoView({behavior:'smooth'})">InkOS Lab</button></li>
+            <li><button class="footer-link-btn" onclick="document.querySelector('[data-tab-id=tab-dashboard]').click()">Settings &amp; Diagnostics</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Company &amp; SDK</div>
+          <ul class="footer-links">
+            <li><button class="footer-link-btn" onclick="document.querySelector('[data-tab-id=tab-about]').click()">Manifesto &amp; Roadmap</button></li>
+            <li><button class="footer-link-btn" onclick="document.querySelector('[data-tab-id=tab-downloads]').click()">Downloads</button></li>
+          </ul>
+        </div>
       </div>
-      <div class="footer-copy" style="color: var(--text-secondary); font-size: 0.82rem; text-align: center; margin-top: 0;">© 2026 InkOS Technologies Inc. Ideas. Inked. Impact. All rights reserved.</div>
+
+      <div class="footer-bottom">
+        <span>© 2026–2027 InkOS Technologies Inc. All rights reserved.</span>
+        <span style="font-family: var(--font-mono);">Local-First · &lt;10ms Recognition</span>
+      </div>
     </footer>
 
-    <!-- Bottom Right Floating Orb and Control Center -->
+    <!-- Bottom Right Floating Control Center -->
     <div class="control-orb-wrapper">
-      <!-- Expanded control panel -->
       <div class="control-center-panel" id="control-panel">
         <div class="control-panel-header">
           <span>InkOS Control Center</span>
-          <span style="font-size: 0.75rem; color: var(--color-cyan);">WASM Active</span>
+          <span style="font-size: 0.72rem; font-family: var(--font-mono); color: var(--ink-cyan);">WASM Active</span>
         </div>
         <div class="control-items-list">
           <div class="control-item-row" data-action-id="trigger_overlay">
             <div class="control-item-left">
-              <span class="control-item-icon">🖎</span>
+              <span class="control-item-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.5"/></svg>
+              </span>
               <span>Trigger Ink Overlay</span>
             </div>
-            <span style="font-size: 0.7rem; color: var(--text-secondary);">Ctrl+Space</span>
+            <span style="font-size: 0.7rem; font-family: var(--font-mono); color: var(--text-olive);">Ctrl+Space</span>
           </div>
 
           <div class="control-item-row" data-action-id="open_settings">
             <div class="control-item-left">
-              <span class="control-item-icon">⚙️</span>
-              <span>Open Settings Dashboard</span>
+              <span class="control-item-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M8 5a3 3 0 100 6 3 3 0 000-6z" stroke="currentColor" stroke-width="1.5"/></svg>
+              </span>
+              <span>Open Settings</span>
             </div>
           </div>
 
           <div class="control-item-row" data-action-id="play_demo_sound">
             <div class="control-item-left">
-              <span class="control-item-icon">🎵</span>
-              <span>Play Synthesized Audio</span>
+              <span class="control-item-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 6v4h3l4 3V3L6 6H3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              </span>
+              <span>Play Acoustic Cue</span>
             </div>
           </div>
 
           <div class="control-item-row" data-action-id="clear_canvas">
             <div class="control-item-left">
-              <span class="control-item-icon">🧹</span>
+              <span class="control-item-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </span>
               <span>Clear Overlay Canvas</span>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Floating Orb button -->
-      <div class="glass-orb" id="control-orb" title="InkOS Control Center">
+      <button type="button" class="glass-orb" id="control-orb" title="InkOS Control Center" aria-label="Open InkOS Control Center">
         <div class="orb-ring">
           <div class="orb-center"></div>
         </div>
-      </div>
+      </button>
     </div>
 
     <script type="module" src="/src/main.ts"></script>

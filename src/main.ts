@@ -141,7 +141,7 @@ function showSelectionsHighlight() {
     }
     
     highlight.style.borderRadius = '12px';
-    highlight.style.boxShadow = '0 0 15px rgba(0, 241, 252, 0.4), inset 0 0 8px rgba(0, 241, 252, 0.2)';
+    highlight.style.boxShadow = '0 4px 16px rgba(181, 111, 80, 0.2), inset 0 0 6px rgba(181, 111, 80, 0.1)';
     highlight.style.pointerEvents = 'none';
     highlight.style.zIndex = '99990';
     highlight.style.transition = 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)';
@@ -229,9 +229,9 @@ function renderIntentTargets(originBounds: BoundingBox, contextType: string) {
     el.style.width = '60px';
     el.style.height = '60px';
     el.style.borderRadius = '50%';
-    el.style.background = 'rgba(255, 255, 255, 0.78)';
+    el.style.background = 'rgba(251, 250, 247, 0.9)';
     el.style.backdropFilter = 'blur(10px)';
-    el.style.border = '1px solid rgba(0, 241, 252, 0.25)';
+    el.style.border = '1px solid rgba(37, 39, 34, 0.18)';
     el.style.boxShadow = 'var(--glass-shadow)';
     el.style.display = 'flex';
     el.style.flexDirection = 'column';
@@ -534,13 +534,13 @@ window.addEventListener('pointermove', (e) => {
       const isInside = x >= bounds.left && x <= bounds.right && y >= bounds.top && y <= bounds.bottom;
       
       if (isInside) {
-        target.element.style.background = 'rgba(0, 241, 252, 0.18)';
-        target.element.style.border = '2px solid #00F1FC';
-        target.element.style.boxShadow = '0 0 15px rgba(0, 241, 252, 0.5)';
-        target.element.style.transform = 'scale(1.15)';
+        target.element.style.background = 'rgba(181, 111, 80, 0.14)';
+        target.element.style.border = '2px solid #B56F50';
+        target.element.style.boxShadow = '0 8px 20px rgba(37, 39, 34, 0.14)';
+        target.element.style.transform = 'scale(1.12)';
       } else {
-        target.element.style.background = 'rgba(255, 255, 255, 0.78)';
-        target.element.style.border = '1px solid rgba(0, 241, 252, 0.25)';
+        target.element.style.background = 'rgba(251, 250, 247, 0.9)';
+        target.element.style.border = '1px solid rgba(37, 39, 34, 0.18)';
         target.element.style.boxShadow = 'var(--glass-shadow)';
         target.element.style.transform = 'scale(1)';
       }
@@ -1374,9 +1374,9 @@ function renderGestureLibrary() {
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     ctx.lineWidth = 2.5;
-    ctx.strokeStyle = '#007AFF'; // iOS blue
-    ctx.shadowColor = 'rgba(0, 122, 255, 0.3)';
-    ctx.shadowBlur = 4;
+    ctx.strokeStyle = '#B56F50'; // Muted terracotta
+    ctx.shadowColor = 'rgba(181, 111, 80, 0.22)';
+    ctx.shadowBlur = 3;
 
     let progressIndex = 0;
     let pauseCounter = 0;
@@ -1680,11 +1680,12 @@ function initInteractivePortal() {
   const watchDemoBtn = document.getElementById('hero-watch-demo');
   if (watchDemoBtn) {
     watchDemoBtn.addEventListener('click', () => {
-      const playBtn = document.querySelector('.play-showcase-btn[data-workflow="translation"]') as HTMLElement;
-      if (playBtn) {
-        playBtn.click();
+      AudioSynth.playPop();
+      const storySection = document.getElementById('section-see-it');
+      if (storySection) {
+        storySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
       } else {
-        showDiscoveryToast('Starting simulated walkthrough...');
+        showDiscoveryToast('Scroll down to explore how InkOS works.');
       }
     });
   }
@@ -1724,45 +1725,45 @@ function initGesturePlayground() {
 
   const templates: Record<string, { html: string; guidelineSvg: string }> = {
     circle: {
-      html: `<div class="inkos-target" id="playground-target-circle" data-inkos-type="text" data-inkos-content="Bonjour, comment ça va?" style="background: #FFFFFF; border: 1px solid var(--glass-border); border-radius: var(--radius-inner); padding: 24px; font-size: 1.15rem; width: 100%; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.02);">🇫🇷 Bonjour, comment ça va?</div>`,
+      html: `<div class="inkos-target" id="playground-target-circle" data-inkos-type="text" data-inkos-content="Bonjour, comment ça va?" style="background: var(--bg-surface); border: 1px solid var(--border-warm); border-radius: var(--radius-inner); padding: 24px; font-size: 1.15rem; font-weight: 500; width: 100%; text-align: center;">Bonjour, comment ça va?</div>`,
       guidelineSvg: `<svg width="300" height="120" style="position: absolute; overflow: visible;">
-        <circle cx="150" cy="60" r="45" fill="none" stroke="rgba(0, 122, 255, 0.25)" stroke-width="2.5" stroke-dasharray="6 6" />
+        <circle cx="150" cy="60" r="45" fill="none" stroke="rgba(181, 111, 80, 0.35)" stroke-width="2.5" stroke-dasharray="6 6" />
       </svg>`
     },
     underline: {
-      html: `<div class="inkos-target" id="playground-target-underline" data-inkos-type="text" data-inkos-content="Underline this statement to analyze context." style="background: #FFFFFF; border: 1px solid var(--glass-border); border-radius: var(--radius-inner); padding: 24px; font-size: 1.05rem; width: 100%; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.02);">Underline this statement to get deep semantic context analysis.</div>`,
+      html: `<div class="inkos-target" id="playground-target-underline" data-inkos-type="text" data-inkos-content="Underline this statement to analyze context." style="background: var(--bg-surface); border: 1px solid var(--border-warm); border-radius: var(--radius-inner); padding: 24px; font-size: 1.05rem; font-weight: 500; width: 100%; text-align: center;">Underline this statement to get deep semantic context analysis.</div>`,
       guidelineSvg: `<svg width="350" height="120" style="position: absolute; overflow: visible;">
-        <path d="M 40 85 L 310 85" fill="none" stroke="rgba(0, 122, 255, 0.25)" stroke-width="2.5" stroke-dasharray="6 6" />
+        <path d="M 40 85 L 310 85" fill="none" stroke="rgba(181, 111, 80, 0.35)" stroke-width="2.5" stroke-dasharray="6 6" />
       </svg>`
     },
     arrow: {
       html: `<div style="display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 24px; padding: 12px;">
-        <div class="inkos-target" id="playground-target-arrow-src" data-inkos-type="text" data-inkos-content="Project Checklist Details" style="background: #FFFFFF; border: 1px solid var(--glass-border); border-radius: var(--radius-inner); padding: 18px; font-size: 0.95rem; flex: 1; box-shadow: 0 4px 12px rgba(0,0,0,0.02);">Project Hand-off Checklist</div>
-        <div style="width: 55px; height: 55px; border-radius: 50%; border: 2.5px dashed rgba(0,122,255,0.4); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; color: var(--color-cyan); background: rgba(0,122,255,0.03);" title="Task Destination">📝</div>
+        <div class="inkos-target" id="playground-target-arrow-src" data-inkos-type="text" data-inkos-content="Project Checklist Details" style="background: var(--bg-surface); border: 1px solid var(--border-warm); border-radius: var(--radius-inner); padding: 18px; font-size: 0.95rem; font-weight: 500; flex: 1;">Project Hand-off Checklist</div>
+        <div style="width: 56px; height: 56px; border-radius: 50%; border: 2px dashed rgba(181, 111, 80, 0.5); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; color: var(--accent-terracotta); background: var(--accent-terracotta-soft);" title="Task Destination">TASK</div>
       </div>`,
       guidelineSvg: `<svg width="350" height="120" style="position: absolute; overflow: visible; left: 60px;">
-        <path d="M 220 60 L 300 60 M 285 50 L 300 60 L 285 70" fill="none" stroke="rgba(0, 122, 255, 0.25)" stroke-width="2.5" stroke-dasharray="6 6" />
+        <path d="M 220 60 L 300 60 M 285 50 L 300 60 L 285 70" fill="none" stroke="rgba(181, 111, 80, 0.35)" stroke-width="2.5" stroke-dasharray="6 6" />
       </svg>`
     },
     compare: {
       html: `<div style="display: flex; gap: 16px; width: 100%; padding: 6px;">
-        <div class="sim-product-card inkos-target" id="playground-compare-a" data-inkos-type="image" data-inkos-content="Heritage Watch" style="background: #FFFFFF; border: 1px solid var(--glass-border); border-radius: var(--radius-inner); padding: 14px; flex: 1; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.02);">
-          <strong style="font-size: 0.85rem; display: block; margin-bottom: 4px;">Heritage Automatic</strong>
-          <span style="font-size: 0.82rem; color: var(--color-cyan); font-weight: 600;">$249.00</span>
+        <div class="sim-product-card inkos-target" id="playground-compare-a" data-inkos-type="image" data-inkos-content="Heritage Watch" style="background: var(--bg-surface); border: 1px solid var(--border-warm); border-radius: var(--radius-inner); padding: 16px; flex: 1; text-align: center;">
+          <strong style="font-size: 0.9rem; display: block; margin-bottom: 4px;">Heritage Automatic</strong>
+          <span style="font-size: 0.84rem; font-family: var(--font-mono); color: var(--accent-terracotta); font-weight: 600;">$249.00</span>
         </div>
-        <div class="sim-product-card inkos-target" id="playground-compare-b" data-inkos-type="image" data-inkos-content="Vanguard Watch" style="background: #FFFFFF; border: 1px solid var(--glass-border); border-radius: var(--radius-inner); padding: 14px; flex: 1; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.02);">
-          <strong style="font-size: 0.85rem; display: block; margin-bottom: 4px;">Vanguard Smart</strong>
-          <span style="font-size: 0.82rem; color: var(--color-cyan); font-weight: 600;">$199.00</span>
+        <div class="sim-product-card inkos-target" id="playground-compare-b" data-inkos-type="image" data-inkos-content="Vanguard Watch" style="background: var(--bg-surface); border: 1px solid var(--border-warm); border-radius: var(--radius-inner); padding: 16px; flex: 1; text-align: center;">
+          <strong style="font-size: 0.9rem; display: block; margin-bottom: 4px;">Vanguard Smart</strong>
+          <span style="font-size: 0.84rem; font-family: var(--font-mono); color: var(--accent-terracotta); font-weight: 600;">$199.00</span>
         </div>
       </div>`,
       guidelineSvg: `<svg width="300" height="120" style="position: absolute; overflow: visible;">
-        <path d="M 50 60 L 250 60" fill="none" stroke="rgba(0, 122, 255, 0.25)" stroke-width="2.5" stroke-dasharray="6 6" />
+        <path d="M 50 60 L 250 60" fill="none" stroke="rgba(181, 111, 80, 0.35)" stroke-width="2.5" stroke-dasharray="6 6" />
       </svg>`
     },
     tick: {
-      html: `<div class="inkos-target" id="playground-target-tick" data-inkos-type="text" data-inkos-content="Design Meeting Friday at 3:00 PM" style="background: #FFFFFF; border: 1px solid var(--glass-border); border-radius: var(--radius-inner); padding: 24px; font-size: 1.05rem; width: 100%; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.02);">📅 Design Meeting: Friday at 3:00 PM</div>`,
+      html: `<div class="inkos-target" id="playground-target-tick" data-inkos-type="text" data-inkos-content="Design Meeting Friday at 3:00 PM" style="background: var(--bg-surface); border: 1px solid var(--border-warm); border-radius: var(--radius-inner); padding: 24px; font-size: 1.05rem; font-weight: 500; width: 100%; text-align: center;">Design Meeting: Friday at 3:00 PM</div>`,
       guidelineSvg: `<svg width="300" height="120" style="position: absolute; overflow: visible;">
-        <path d="M 120 50 L 150 75 L 200 35" fill="none" stroke="rgba(0, 122, 255, 0.25)" stroke-width="2.5" stroke-dasharray="6 6" />
+        <path d="M 120 50 L 150 75 L 200 35" fill="none" stroke="rgba(181, 111, 80, 0.35)" stroke-width="2.5" stroke-dasharray="6 6" />
       </svg>`
     }
   };
@@ -1775,16 +1776,8 @@ function initGesturePlayground() {
 
   cards.forEach(card => {
     card.addEventListener('click', () => {
-      cards.forEach(c => {
-        c.classList.remove('active');
-        (c as HTMLElement).style.borderColor = 'var(--glass-border)';
-        (c as HTMLElement).style.boxShadow = 'none';
-        (c as HTMLElement).style.background = 'var(--bg-graphite)';
-      });
+      cards.forEach(c => c.classList.remove('active'));
       card.classList.add('active');
-      (card as HTMLElement).style.borderColor = 'var(--color-cyan)';
-      (card as HTMLElement).style.boxShadow = 'var(--glass-shadow)';
-      (card as HTMLElement).style.background = 'rgba(0, 122, 255, 0.02)';
 
       const gestureKey = card.getAttribute('data-gesture') || 'circle';
       loadPlayground(gestureKey);
@@ -1810,36 +1803,36 @@ function initDifferentIntentShowcase() {
   
   const scenarios: Record<string, { html: string; resultHtml: string }> = {
     math: {
-      html: `<div style="font-size: 1.8rem; font-family: var(--font-mono); font-weight: 700; color: var(--color-cyan);">125 × 8</div>`,
-      resultHtml: `<div class="intent-sim-result-tag" style="background: rgba(0, 122, 255, 0.06); border: 1px solid rgba(0, 122, 255, 0.2); padding: 8px 16px; border-radius: var(--radius-inner); font-family: var(--font-mono); font-size: 0.9rem;">
-        <span style="color: var(--text-secondary);">Result:</span> <strong style="color: var(--color-cyan);">1000</strong>
+      html: `<div style="font-size: 2rem; font-family: var(--font-mono); font-weight: 700; color: var(--text-charcoal);">125 × 8</div>`,
+      resultHtml: `<div class="intent-sim-result-tag" style="background: var(--accent-terracotta-soft); border: 1px solid rgba(181, 111, 80, 0.28); padding: 9px 18px; border-radius: var(--radius-inner); font-family: var(--font-mono); font-size: 0.92rem;">
+        <span style="color: var(--text-olive);">Result:</span> <strong style="color: var(--accent-terracotta);">1000</strong>
       </div>`
     },
     translate: {
-      html: `<div style="font-size: 1.1rem; line-height: 1.4;">"Bonjour, comment allez-vous?"</div>`,
-      resultHtml: `<div class="intent-sim-result-tag" style="background: rgba(48, 209, 88, 0.06); border: 1px solid rgba(48, 209, 88, 0.2); padding: 8px 16px; border-radius: var(--radius-inner); font-size: 0.85rem;">
-        <span>Translated:</span> <strong style="color: var(--color-success);">"Hello, how are you?"</strong>
+      html: `<div style="font-size: 1.15rem; font-weight: 500; line-height: 1.4;">"Bonjour, comment allez-vous?"</div>`,
+      resultHtml: `<div class="intent-sim-result-tag" style="background: rgba(79, 111, 82, 0.08); border: 1px solid rgba(79, 111, 82, 0.25); padding: 9px 18px; border-radius: var(--radius-inner); font-size: 0.88rem;">
+        <span style="color: var(--text-olive);">Translated:</span> <strong style="color: var(--color-success);">"Hello, how are you?"</strong>
       </div>`
     },
     event: {
-      html: `<div style="font-size: 1.1rem; line-height: 1.4;">"Design meeting Friday at 4 PM"</div>`,
-      resultHtml: `<div class="intent-sim-result-tag" style="background: rgba(0, 122, 255, 0.06); border: 1px solid rgba(0, 122, 255, 0.2); padding: 8px 16px; border-radius: var(--radius-inner); font-size: 0.85rem;">
-        📅 <strong>Calendar:</strong> Design Review added (Fri 4:00 PM)
+      html: `<div style="font-size: 1.15rem; font-weight: 500; line-height: 1.4;">"Design meeting Friday at 4 PM"</div>`,
+      resultHtml: `<div class="intent-sim-result-tag" style="background: var(--accent-terracotta-soft); border: 1px solid rgba(181, 111, 80, 0.28); padding: 9px 18px; border-radius: var(--radius-inner); font-size: 0.88rem;">
+        <strong>Calendar:</strong> Design Review added (Fri 4:00 PM)
       </div>`
     },
     code: {
-      html: `<pre style="font-family: var(--font-mono); font-size: 0.8rem; background: rgba(0,0,0,0.02); padding: 12px; border-radius: 8px; text-align: left; margin: 0; width: 100%;"><code>console.log('Final Calculated Price:', '$' + price);</code></pre>`,
-      resultHtml: `<div class="intent-sim-result-tag" style="background: rgba(192, 132, 252, 0.06); border: 1px solid rgba(192, 132, 252, 0.2); padding: 8px 16px; border-radius: var(--radius-inner); font-size: 0.8rem; text-align: left; max-width: 250px;">
-        💡 <strong>Explain:</strong> Outputs the formatted final calculated price with a dollar sign prefix.
+      html: `<pre style="font-family: var(--font-mono); font-size: 0.82rem; background: var(--bg-ivory); border: 1px solid var(--border-warm); padding: 14px; border-radius: 8px; text-align: left; margin: 0; width: 100%; overflow-x: auto;"><code>console.log('Final Price:', '$' + price);</code></pre>`,
+      resultHtml: `<div class="intent-sim-result-tag" style="background: var(--bg-ivory); border: 1px solid var(--border-warm); padding: 10px 16px; border-radius: var(--radius-inner); font-size: 0.84rem; text-align: left; max-width: 300px;">
+        <strong>Explain:</strong> Outputs the formatted final price with a currency prefix.
       </div>`
     },
     products: {
-      html: `<div style="display: flex; gap: 12px; justify-content: center; width: 100%;">
-        <div style="border: 1px solid var(--glass-border); padding: 6px 12px; border-radius: 8px; font-size: 0.75rem; background: white;">Heritage Watch ($249)</div>
-        <div style="border: 1px solid var(--glass-border); padding: 6px 12px; border-radius: 8px; font-size: 0.75rem; background: white;">Vanguard Watch ($199)</div>
+      html: `<div style="display: flex; gap: 12px; justify-content: center; width: 100%; flex-wrap: wrap;">
+        <div style="border: 1px solid var(--border-warm); padding: 8px 14px; border-radius: 8px; font-size: 0.82rem; background: var(--bg-ivory); font-weight: 600;">Heritage Watch ($249)</div>
+        <div style="border: 1px solid var(--border-warm); padding: 8px 14px; border-radius: 8px; font-size: 0.82rem; background: var(--bg-ivory); font-weight: 600;">Vanguard Watch ($199)</div>
       </div>`,
-      resultHtml: `<div class="intent-sim-result-tag" style="background: rgba(0, 122, 255, 0.06); border: 1px solid rgba(0, 122, 255, 0.2); padding: 8px 16px; border-radius: var(--radius-inner); font-size: 0.78rem;">
-        ⚖️ <strong>Specs Comparison Table</strong> matches 2 watches.
+      resultHtml: `<div class="intent-sim-result-tag" style="background: var(--accent-terracotta-soft); border: 1px solid rgba(181, 111, 80, 0.28); padding: 9px 18px; border-radius: var(--radius-inner); font-size: 0.84rem;">
+        <strong>Specs Comparison Table</strong> matched 2 items.
       </div>`
     }
   };
@@ -1862,10 +1855,11 @@ function initDifferentIntentShowcase() {
     function draw() {
       ctxEl.clearRect(0, 0, canvasEl.width, canvasEl.height);
       ctxEl.beginPath();
-      ctxEl.strokeStyle = '#007AFF';
-      ctxEl.lineWidth = 3.5;
-      ctxEl.shadowColor = '#007AFF';
-      ctxEl.shadowBlur = 8;
+      ctxEl.strokeStyle = '#B56F50';
+      ctxEl.lineWidth = 3;
+      ctxEl.lineCap = 'round';
+      ctxEl.shadowColor = 'rgba(181, 111, 80, 0.2)';
+      ctxEl.shadowBlur = 4;
       
       const progress = Math.min(1.0, frame / 25);
       ctxEl.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + progress * Math.PI * 2);
@@ -1876,7 +1870,7 @@ function initDifferentIntentShowcase() {
         animationFrameId = requestAnimationFrame(draw);
       } else {
         const resDiv = document.createElement('div');
-        resDiv.style.marginTop = '14px';
+        resDiv.style.marginTop = '12px';
         resDiv.innerHTML = sc.resultHtml;
         screenEl.appendChild(resDiv);
       }
@@ -1887,18 +1881,8 @@ function initDifferentIntentShowcase() {
 
   tabs.forEach(tab => {
     tab.addEventListener('click', () => {
-      tabs.forEach(t => {
-        t.classList.remove('active');
-        (t as HTMLElement).style.background = 'transparent';
-        (t as HTMLElement).style.borderColor = 'transparent';
-        const strong = t.querySelector('strong');
-        if (strong) strong.style.color = 'var(--text-primary)';
-      });
+      tabs.forEach(t => t.classList.remove('active'));
       tab.classList.add('active');
-      (tab as HTMLElement).style.background = 'var(--bg-graphite)';
-      (tab as HTMLElement).style.borderColor = 'var(--glass-border)';
-      const strong = tab.querySelector('strong');
-      if (strong) strong.style.color = 'var(--color-cyan)';
       
       const intent = tab.getAttribute('data-intent') || 'math';
       runDemo(intent);
@@ -1934,39 +1918,39 @@ function initPipelineVisualizer() {
 
   const pipelines: Record<string, { stroke: string; content: string; context: string; intent: string; actions: string }> = {
     meeting: {
-      stroke: 'Circle ⭕',
+      stroke: 'Circle',
       content: '"Friday at 3 PM"',
-      context: '📅 Future Event',
+      context: 'Future Event',
       intent: 'Schedule Calendar',
-      actions: '<span style="background: rgba(0, 122, 255, 0.08); color: var(--color-cyan); padding: 2px 6px; border-radius: 4px; font-weight: 600;">Calendar</span><span style="background: rgba(0,0,0,0.04); color: var(--text-secondary); padding: 2px 6px; border-radius: 4px;">Reminder</span>'
+      actions: '<span style="background: var(--accent-terracotta-soft); color: var(--accent-terracotta); padding: 3px 8px; border-radius: 6px; font-weight: 600;">Calendar</span><span style="background: var(--bg-ivory); border: 1px solid var(--border-warm); color: var(--text-olive); padding: 3px 8px; border-radius: 6px;">Reminder</span>'
     },
     math: {
-      stroke: 'Circle ⭕',
+      stroke: 'Circle',
       content: '"125 × 8"',
-      context: '🧮 Math Equation',
+      context: 'Math Equation',
       intent: 'Evaluate Formula',
-      actions: '<span style="background: rgba(0, 122, 255, 0.08); color: var(--color-cyan); padding: 2px 6px; border-radius: 4px; font-weight: 600;">Solve</span><span style="background: rgba(0,0,0,0.04); color: var(--text-secondary); padding: 2px 6px; border-radius: 4px;">Graph</span>'
+      actions: '<span style="background: var(--accent-terracotta-soft); color: var(--accent-terracotta); padding: 3px 8px; border-radius: 6px; font-weight: 600;">Solve</span><span style="background: var(--bg-ivory); border: 1px solid var(--border-warm); color: var(--text-olive); padding: 3px 8px; border-radius: 6px;">Graph</span>'
     },
     french: {
-      stroke: 'Underline 〰',
+      stroke: 'Underline',
       content: '"Bonjour..."',
-      context: '🌍 French Text',
+      context: 'French Text',
       intent: 'Translate Text',
-      actions: '<span style="background: rgba(0, 122, 255, 0.08); color: var(--color-cyan); padding: 2px 6px; border-radius: 4px; font-weight: 600;">Translate</span><span style="background: rgba(0,0,0,0.04); color: var(--text-secondary); padding: 2px 6px; border-radius: 4px;">Explain</span>'
+      actions: '<span style="background: var(--accent-terracotta-soft); color: var(--accent-terracotta); padding: 3px 8px; border-radius: 6px; font-weight: 600;">Translate</span><span style="background: var(--bg-ivory); border: 1px solid var(--border-warm); color: var(--text-olive); padding: 3px 8px; border-radius: 6px;">Explain</span>'
     },
     code: {
-      stroke: 'Underline 〰',
+      stroke: 'Underline',
       content: '"function add..."',
-      context: '💻 Javascript Code',
+      context: 'JavaScript Code',
       intent: 'Explain Code',
-      actions: '<span style="background: rgba(0, 122, 255, 0.08); color: var(--color-cyan); padding: 2px 6px; border-radius: 4px; font-weight: 600;">Explain</span><span style="background: rgba(0,0,0,0.04); color: var(--text-secondary); padding: 2px 6px; border-radius: 4px;">Debug</span>'
+      actions: '<span style="background: var(--accent-terracotta-soft); color: var(--accent-terracotta); padding: 3px 8px; border-radius: 6px; font-weight: 600;">Explain</span><span style="background: var(--bg-ivory); border: 1px solid var(--border-warm); color: var(--text-olive); padding: 3px 8px; border-radius: 6px;">Debug</span>'
     },
     product: {
-      stroke: 'Connect ↔',
+      stroke: 'Double Connect',
       content: 'Heritage + Vanguard',
-      context: '⚖️ Product Pair',
+      context: 'Product Pair',
       intent: 'Compare Features',
-      actions: '<span style="background: rgba(0, 122, 255, 0.08); color: var(--color-cyan); padding: 2px 6px; border-radius: 4px; font-weight: 600;">Compare</span><span style="background: rgba(0,0,0,0.04); color: var(--text-secondary); padding: 2px 6px; border-radius: 4px;">Save</span>'
+      actions: '<span style="background: var(--accent-terracotta-soft); color: var(--accent-terracotta); padding: 3px 8px; border-radius: 6px; font-weight: 600;">Compare</span><span style="background: var(--bg-ivory); border: 1px solid var(--border-warm); color: var(--text-olive); padding: 3px 8px; border-radius: 6px;">Save</span>'
     }
   };
 
@@ -2000,16 +1984,8 @@ function initPipelineVisualizer() {
 
   pipeTabs.forEach(tab => {
     tab.addEventListener('click', () => {
-      pipeTabs.forEach(t => {
-        t.classList.remove('active');
-        (t as HTMLElement).style.background = 'transparent';
-        (t as HTMLElement).style.borderColor = 'transparent';
-        (t as HTMLElement).style.color = 'var(--text-secondary)';
-      });
+      pipeTabs.forEach(t => t.classList.remove('active'));
       tab.classList.add('active');
-      (tab as HTMLElement).style.background = 'var(--bg-graphite)';
-      (tab as HTMLElement).style.borderColor = 'var(--glass-border)';
-      (tab as HTMLElement).style.color = 'var(--text-primary)';
 
       const pipelineKey = tab.getAttribute('data-pipeline') || 'meeting';
       runPipeline(pipelineKey);

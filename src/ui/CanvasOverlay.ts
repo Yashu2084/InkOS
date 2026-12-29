@@ -24,7 +24,7 @@ export class CanvasOverlay {
   private fadePoints: Point[] = [];
 
   // Config parameters
-  private inkColor = '#00F1FC'; // Electric Cyan accent color
+  private inkColor = '#B56F50'; // Muted terracotta ink stroke
 
   constructor(canvasElement: HTMLCanvasElement, onGestureComplete: (points: Point[]) => void) {
     this.canvas = canvasElement;
